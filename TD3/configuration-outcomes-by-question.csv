@@ -1,0 +1,121 @@
+configuration,case_id,family,models_called,model_calls,outcome,value_delivered,reference,note
+1-cheapest-correct-per-family,C01,period,openai/gpt-oss-20b,1,correct,792800,792800,cheapest priced model correct on all 'period' cases
+1-cheapest-correct-per-family,C02,age,openai/gpt-oss-120b,1,correct,590320,590320,cheapest priced model correct on all 'age' cases
+1-cheapest-correct-per-family,C03,product,openai/gpt-oss-20b,1,correct,936350,936350,cheapest priced model correct on all 'product' cases
+1-cheapest-correct-per-family,C04,period,openai/gpt-oss-20b,1,correct,2826250,2826250,cheapest priced model correct on all 'period' cases
+1-cheapest-correct-per-family,C05,period,openai/gpt-oss-20b,1,correct,38480,38480,cheapest priced model correct on all 'period' cases
+1-cheapest-correct-per-family,C06,period,openai/gpt-oss-20b,1,correct,0,0,cheapest priced model correct on all 'period' cases
+1-cheapest-correct-per-family,C07,period,openai/gpt-oss-20b,1,correct,13970,13970,cheapest priced model correct on all 'period' cases
+1-cheapest-correct-per-family,C08,age,openai/gpt-oss-120b,1,correct,605580,605580,cheapest priced model correct on all 'age' cases
+1-cheapest-correct-per-family,C09,age,openai/gpt-oss-120b,1,correct,487980,487980,cheapest priced model correct on all 'age' cases
+1-cheapest-correct-per-family,C10,age,openai/gpt-oss-120b,1,correct,558980,558980,cheapest priced model correct on all 'age' cases
+1-cheapest-correct-per-family,C11,age,openai/gpt-oss-120b,1,correct,446690,446690,cheapest priced model correct on all 'age' cases
+1-cheapest-correct-per-family,C12,product,openai/gpt-oss-20b,1,correct,1666490,1666490,cheapest priced model correct on all 'product' cases
+1-cheapest-correct-per-family,C13,product,openai/gpt-oss-20b,1,correct,107740,107740,cheapest priced model correct on all 'product' cases
+1-cheapest-correct-per-family,C14,product,openai/gpt-oss-20b,1,correct,0,0,cheapest priced model correct on all 'product' cases
+1-cheapest-correct-per-family,C15,combined,openai/gpt-oss-20b,1,correct,168680,168680,cheapest priced model correct on all 'combined' cases
+1-cheapest-correct-per-family,C16,combined,openai/gpt-oss-20b,1,correct,376740,376740,cheapest priced model correct on all 'combined' cases
+1-cheapest-correct-per-family,C17,combined,openai/gpt-oss-20b,1,correct,258180,258180,cheapest priced model correct on all 'combined' cases
+1-cheapest-correct-per-family,C18,combined,openai/gpt-oss-20b,1,correct,62480,62480,cheapest priced model correct on all 'combined' cases
+1-cheapest-correct-per-family,C19,combined,openai/gpt-oss-20b,1,correct,1990,1990,cheapest priced model correct on all 'combined' cases
+1-cheapest-correct-per-family,C20,period,openai/gpt-oss-20b,2,correct,1106090,1106090,cheapest priced model correct on all 'period' cases
+2-best-single-gpt-oss-120b,C01,period,openai/gpt-oss-120b,1,correct,792800,792800,
+2-best-single-gpt-oss-120b,C02,age,openai/gpt-oss-120b,1,correct,590320,590320,
+2-best-single-gpt-oss-120b,C03,product,openai/gpt-oss-120b,1,correct,936350,936350,
+2-best-single-gpt-oss-120b,C04,period,openai/gpt-oss-120b,1,correct,2826250,2826250,
+2-best-single-gpt-oss-120b,C05,period,openai/gpt-oss-120b,1,correct,38480,38480,
+2-best-single-gpt-oss-120b,C06,period,openai/gpt-oss-120b,1,correct,0,0,
+2-best-single-gpt-oss-120b,C07,period,openai/gpt-oss-120b,1,correct,13970,13970,
+2-best-single-gpt-oss-120b,C08,age,openai/gpt-oss-120b,1,correct,605580,605580,
+2-best-single-gpt-oss-120b,C09,age,openai/gpt-oss-120b,1,correct,487980,487980,
+2-best-single-gpt-oss-120b,C10,age,openai/gpt-oss-120b,1,correct,558980,558980,
+2-best-single-gpt-oss-120b,C11,age,openai/gpt-oss-120b,1,correct,446690,446690,
+2-best-single-gpt-oss-120b,C12,product,openai/gpt-oss-120b,1,correct,1666490,1666490,
+2-best-single-gpt-oss-120b,C13,product,openai/gpt-oss-120b,1,correct,107740,107740,
+2-best-single-gpt-oss-120b,C14,product,openai/gpt-oss-120b,1,correct,0,0,
+2-best-single-gpt-oss-120b,C15,combined,openai/gpt-oss-120b,1,correct,168680,168680,
+2-best-single-gpt-oss-120b,C16,combined,openai/gpt-oss-120b,1,correct,376740,376740,
+2-best-single-gpt-oss-120b,C17,combined,openai/gpt-oss-120b,1,correct,258180,258180,
+2-best-single-gpt-oss-120b,C18,combined,openai/gpt-oss-120b,1,correct,62480,62480,
+2-best-single-gpt-oss-120b,C19,combined,openai/gpt-oss-120b,1,correct,1990,1990,
+2-best-single-gpt-oss-120b,C20,period,openai/gpt-oss-120b,1,correct,1106090,1106090,
+3-quorum-2-of-3,C01,period,openai/gpt-oss-120b; cohere/north-mini-code:free; qwen/qwen3.8-27b,3,correct,792800,792800,3 votes
+3-quorum-2-of-3,C02,age,openai/gpt-oss-120b; cohere/north-mini-code:free; qwen/qwen3.8-27b,3,correct,590320,590320,2 votes
+3-quorum-2-of-3,C03,product,openai/gpt-oss-120b; cohere/north-mini-code:free; qwen/qwen3.8-27b,3,correct,936350,936350,3 votes
+3-quorum-2-of-3,C04,period,openai/gpt-oss-120b; cohere/north-mini-code:free; qwen/qwen3.8-27b,3,correct,2826250,2826250,3 votes
+3-quorum-2-of-3,C05,period,openai/gpt-oss-120b; cohere/north-mini-code:free; qwen/qwen3.8-27b,3,correct,38480,38480,3 votes
+3-quorum-2-of-3,C06,period,openai/gpt-oss-120b; cohere/north-mini-code:free; qwen/qwen3.8-27b,3,correct,0,0,3 votes
+3-quorum-2-of-3,C07,period,openai/gpt-oss-120b; cohere/north-mini-code:free; qwen/qwen3.8-27b,3,correct,13970,13970,3 votes
+3-quorum-2-of-3,C08,age,openai/gpt-oss-120b; cohere/north-mini-code:free; qwen/qwen3.8-27b,3,correct,605580,605580,2 votes
+3-quorum-2-of-3,C09,age,openai/gpt-oss-120b; cohere/north-mini-code:free; qwen/qwen3.8-27b,3,wrong,0,487980,2 votes
+3-quorum-2-of-3,C10,age,openai/gpt-oss-120b; cohere/north-mini-code:free; qwen/qwen3.8-27b,3,abstention,,558980,1 votes
+3-quorum-2-of-3,C11,age,openai/gpt-oss-120b; cohere/north-mini-code:free; qwen/qwen3.8-27b,3,correct,446690,446690,2 votes
+3-quorum-2-of-3,C12,product,openai/gpt-oss-120b; cohere/north-mini-code:free; qwen/qwen3.8-27b,3,correct,1666490,1666490,3 votes
+3-quorum-2-of-3,C13,product,openai/gpt-oss-120b; cohere/north-mini-code:free; qwen/qwen3.8-27b,3,correct,107740,107740,3 votes
+3-quorum-2-of-3,C14,product,openai/gpt-oss-120b; cohere/north-mini-code:free; qwen/qwen3.8-27b,3,correct,0,0,3 votes
+3-quorum-2-of-3,C15,combined,openai/gpt-oss-120b; cohere/north-mini-code:free; qwen/qwen3.8-27b,3,abstention,,168680,1 votes
+3-quorum-2-of-3,C16,combined,openai/gpt-oss-120b; cohere/north-mini-code:free; qwen/qwen3.8-27b,4,correct,376740,376740,3 votes
+3-quorum-2-of-3,C17,combined,openai/gpt-oss-120b; cohere/north-mini-code:free; qwen/qwen3.8-27b,4,abstention,,258180,1 votes
+3-quorum-2-of-3,C18,combined,openai/gpt-oss-120b; cohere/north-mini-code:free; qwen/qwen3.8-27b,4,correct,62480,62480,2 votes
+3-quorum-2-of-3,C19,combined,openai/gpt-oss-120b; cohere/north-mini-code:free; qwen/qwen3.8-27b,4,correct,1990,1990,2 votes
+3-quorum-2-of-3,C20,period,openai/gpt-oss-120b; cohere/north-mini-code:free; qwen/qwen3.8-27b,4,correct,1106090,1106090,3 votes
+4-quorum-3-of-5,C01,period,openai/gpt-oss-120b; openai/gpt-oss-20b; cohere/north-mini-code:free; qwen/qwen3.8-27b; dots-studio/dots-3-note-preview:free,5,correct,792800,792800,5 votes
+4-quorum-3-of-5,C02,age,openai/gpt-oss-120b; openai/gpt-oss-20b; cohere/north-mini-code:free; qwen/qwen3.8-27b; dots-studio/dots-3-note-preview:free,5,correct,590320,590320,3 votes
+4-quorum-3-of-5,C03,product,openai/gpt-oss-120b; openai/gpt-oss-20b; cohere/north-mini-code:free; qwen/qwen3.8-27b; dots-studio/dots-3-note-preview:free,5,correct,936350,936350,5 votes
+4-quorum-3-of-5,C04,period,openai/gpt-oss-120b; openai/gpt-oss-20b; cohere/north-mini-code:free; qwen/qwen3.8-27b; dots-studio/dots-3-note-preview:free,5,correct,2826250,2826250,5 votes
+4-quorum-3-of-5,C05,period,openai/gpt-oss-120b; openai/gpt-oss-20b; cohere/north-mini-code:free; qwen/qwen3.8-27b; dots-studio/dots-3-note-preview:free,5,correct,38480,38480,5 votes
+4-quorum-3-of-5,C06,period,openai/gpt-oss-120b; openai/gpt-oss-20b; cohere/north-mini-code:free; qwen/qwen3.8-27b; dots-studio/dots-3-note-preview:free,5,correct,0,0,5 votes
+4-quorum-3-of-5,C07,period,openai/gpt-oss-120b; openai/gpt-oss-20b; cohere/north-mini-code:free; qwen/qwen3.8-27b; dots-studio/dots-3-note-preview:free,5,correct,13970,13970,5 votes
+4-quorum-3-of-5,C08,age,openai/gpt-oss-120b; openai/gpt-oss-20b; cohere/north-mini-code:free; qwen/qwen3.8-27b; dots-studio/dots-3-note-preview:free,5,abstention,,605580,2 votes
+4-quorum-3-of-5,C09,age,openai/gpt-oss-120b; openai/gpt-oss-20b; cohere/north-mini-code:free; qwen/qwen3.8-27b; dots-studio/dots-3-note-preview:free,5,abstention,,487980,2 votes
+4-quorum-3-of-5,C10,age,openai/gpt-oss-120b; openai/gpt-oss-20b; cohere/north-mini-code:free; qwen/qwen3.8-27b; dots-studio/dots-3-note-preview:free,5,abstention,,558980,2 votes
+4-quorum-3-of-5,C11,age,openai/gpt-oss-120b; openai/gpt-oss-20b; cohere/north-mini-code:free; qwen/qwen3.8-27b; dots-studio/dots-3-note-preview:free,5,correct,446690,446690,3 votes
+4-quorum-3-of-5,C12,product,openai/gpt-oss-120b; openai/gpt-oss-20b; cohere/north-mini-code:free; qwen/qwen3.8-27b; dots-studio/dots-3-note-preview:free,5,correct,1666490,1666490,5 votes
+4-quorum-3-of-5,C13,product,openai/gpt-oss-120b; openai/gpt-oss-20b; cohere/north-mini-code:free; qwen/qwen3.8-27b; dots-studio/dots-3-note-preview:free,5,correct,107740,107740,5 votes
+4-quorum-3-of-5,C14,product,openai/gpt-oss-120b; openai/gpt-oss-20b; cohere/north-mini-code:free; qwen/qwen3.8-27b; dots-studio/dots-3-note-preview:free,5,correct,0,0,5 votes
+4-quorum-3-of-5,C15,combined,openai/gpt-oss-120b; openai/gpt-oss-20b; cohere/north-mini-code:free; qwen/qwen3.8-27b; dots-studio/dots-3-note-preview:free,5,correct,168680,168680,3 votes
+4-quorum-3-of-5,C16,combined,openai/gpt-oss-120b; openai/gpt-oss-20b; cohere/north-mini-code:free; qwen/qwen3.8-27b; dots-studio/dots-3-note-preview:free,6,correct,376740,376740,4 votes
+4-quorum-3-of-5,C17,combined,openai/gpt-oss-120b; openai/gpt-oss-20b; cohere/north-mini-code:free; qwen/qwen3.8-27b; dots-studio/dots-3-note-preview:free,6,correct,258180,258180,3 votes
+4-quorum-3-of-5,C18,combined,openai/gpt-oss-120b; openai/gpt-oss-20b; cohere/north-mini-code:free; qwen/qwen3.8-27b; dots-studio/dots-3-note-preview:free,6,correct,62480,62480,3 votes
+4-quorum-3-of-5,C19,combined,openai/gpt-oss-120b; openai/gpt-oss-20b; cohere/north-mini-code:free; qwen/qwen3.8-27b; dots-studio/dots-3-note-preview:free,6,correct,1990,1990,4 votes
+4-quorum-3-of-5,C20,period,openai/gpt-oss-120b; openai/gpt-oss-20b; cohere/north-mini-code:free; qwen/qwen3.8-27b; dots-studio/dots-3-note-preview:free,7,correct,1106090,1106090,5 votes
+5-routing-rule-dashboard,C01,period,dots-studio/dots-3-note-preview:free,1,correct,792800,792800,rung 0: format check only
+5-routing-rule-dashboard,C02,age,openai/gpt-oss-120b,1,correct,590320,590320,rung 0: format check only
+5-routing-rule-dashboard,C03,product,dots-studio/dots-3-note-preview:free,1,correct,936350,936350,rung 0: format check only
+5-routing-rule-dashboard,C04,period,dots-studio/dots-3-note-preview:free,1,correct,2826250,2826250,rung 0: format check only
+5-routing-rule-dashboard,C05,period,dots-studio/dots-3-note-preview:free,1,correct,38480,38480,rung 0: format check only
+5-routing-rule-dashboard,C06,period,dots-studio/dots-3-note-preview:free,1,correct,0,0,rung 0: format check only
+5-routing-rule-dashboard,C07,period,dots-studio/dots-3-note-preview:free,1,correct,13970,13970,rung 0: format check only
+5-routing-rule-dashboard,C08,age,openai/gpt-oss-120b,1,correct,605580,605580,rung 0: format check only
+5-routing-rule-dashboard,C09,age,openai/gpt-oss-120b,1,correct,487980,487980,rung 0: format check only
+5-routing-rule-dashboard,C10,age,openai/gpt-oss-20b,1,correct,558980,558980,"rung 2: format check + deterministic reference (SQL, no model call)"
+5-routing-rule-dashboard,C11,age,openai/gpt-oss-120b,1,correct,446690,446690,rung 0: format check only
+5-routing-rule-dashboard,C12,product,dots-studio/dots-3-note-preview:free,1,correct,1666490,1666490,rung 0: format check only
+5-routing-rule-dashboard,C13,product,dots-studio/dots-3-note-preview:free,1,correct,107740,107740,rung 0: format check only
+5-routing-rule-dashboard,C14,product,dots-studio/dots-3-note-preview:free,1,correct,0,0,rung 0: format check only
+5-routing-rule-dashboard,C15,combined,openai/gpt-oss-120b,1,correct,168680,168680,rung 0: format check only
+5-routing-rule-dashboard,C16,combined,openai/gpt-oss-120b,1,correct,376740,376740,rung 0: format check only
+5-routing-rule-dashboard,C17,combined,openai/gpt-oss-120b,1,correct,258180,258180,rung 0: format check only
+5-routing-rule-dashboard,C18,combined,openai/gpt-oss-20b,1,correct,62480,62480,"rung 2: format check + deterministic reference (SQL, no model call)"
+5-routing-rule-dashboard,C19,combined,openai/gpt-oss-120b,1,correct,1990,1990,rung 0: format check only
+5-routing-rule-dashboard,C20,period,dots-studio/dots-3-note-preview:free,1,correct,1106090,1106090,rung 0: format check only
+5-routing-rule-customer,C01,period,dots-studio/dots-3-note-preview:free; cohere/north-mini-code:free; qwen/qwen3.8-27b,3,correct,792800,792800,rung 1: format check + 2-of-3 quorum
+5-routing-rule-customer,C02,age,openai/gpt-oss-120b,1,correct,590320,590320,"rung 2: format check + deterministic reference (SQL, no model call)"
+5-routing-rule-customer,C03,product,dots-studio/dots-3-note-preview:free; cohere/north-mini-code:free; qwen/qwen3.8-27b,3,correct,936350,936350,rung 1: format check + 2-of-3 quorum
+5-routing-rule-customer,C04,period,dots-studio/dots-3-note-preview:free; cohere/north-mini-code:free; qwen/qwen3.8-27b,3,correct,2826250,2826250,rung 1: format check + 2-of-3 quorum
+5-routing-rule-customer,C05,period,dots-studio/dots-3-note-preview:free; cohere/north-mini-code:free; qwen/qwen3.8-27b,3,correct,38480,38480,rung 1: format check + 2-of-3 quorum
+5-routing-rule-customer,C06,period,dots-studio/dots-3-note-preview:free; cohere/north-mini-code:free; qwen/qwen3.8-27b,3,correct,0,0,rung 1: format check + 2-of-3 quorum
+5-routing-rule-customer,C07,period,dots-studio/dots-3-note-preview:free; cohere/north-mini-code:free; qwen/qwen3.8-27b,3,correct,13970,13970,rung 1: format check + 2-of-3 quorum
+5-routing-rule-customer,C08,age,openai/gpt-oss-120b,1,correct,605580,605580,"rung 2: format check + deterministic reference (SQL, no model call)"
+5-routing-rule-customer,C09,age,openai/gpt-oss-120b,1,correct,487980,487980,"rung 2: format check + deterministic reference (SQL, no model call)"
+5-routing-rule-customer,C10,age,openai/gpt-oss-20b,1,correct,558980,558980,"rung 2: format check + deterministic reference (SQL, no model call)"
+5-routing-rule-customer,C11,age,openai/gpt-oss-120b,1,correct,446690,446690,"rung 2: format check + deterministic reference (SQL, no model call)"
+5-routing-rule-customer,C12,product,dots-studio/dots-3-note-preview:free; cohere/north-mini-code:free; qwen/qwen3.8-27b,3,correct,1666490,1666490,rung 1: format check + 2-of-3 quorum
+5-routing-rule-customer,C13,product,dots-studio/dots-3-note-preview:free; cohere/north-mini-code:free; qwen/qwen3.8-27b,3,correct,107740,107740,rung 1: format check + 2-of-3 quorum
+5-routing-rule-customer,C14,product,dots-studio/dots-3-note-preview:free; cohere/north-mini-code:free; qwen/qwen3.8-27b,3,correct,0,0,rung 1: format check + 2-of-3 quorum
+5-routing-rule-customer,C15,combined,openai/gpt-oss-120b,1,correct,168680,168680,"rung 2: format check + deterministic reference (SQL, no model call)"
+5-routing-rule-customer,C16,combined,openai/gpt-oss-120b,1,correct,376740,376740,"rung 2: format check + deterministic reference (SQL, no model call)"
+5-routing-rule-customer,C17,combined,openai/gpt-oss-120b,1,correct,258180,258180,"rung 2: format check + deterministic reference (SQL, no model call)"
+5-routing-rule-customer,C18,combined,openai/gpt-oss-20b,1,correct,62480,62480,"rung 2: format check + deterministic reference (SQL, no model call)"
+5-routing-rule-customer,C19,combined,openai/gpt-oss-120b,1,correct,1990,1990,"rung 2: format check + deterministic reference (SQL, no model call)"
+5-routing-rule-customer,C20,period,dots-studio/dots-3-note-preview:free; cohere/north-mini-code:free; qwen/qwen3.8-27b,4,correct,1106090,1106090,rung 1: format check + 2-of-3 quorum
