@@ -42,5 +42,5 @@ Trace line `groq:openai/gpt-oss-120b:C01` of [`traces-td1.csv`](../td1/results/t
 | Modified case of the day (Step 5) | instructions [`data/modified-case-en.md`](data/modified-case-en.md); analysis [`analysis/modified-case.md`](analysis/modified-case.md); tables [`results/modified-case-comparison.csv`](results/modified-case-comparison.csv), [`results/modified-case-by-question.csv`](results/modified-case-by-question.csv) |
 | Each figure of slide 3 linked to its evidence (Step 6) | [`slides/slide3-sources.md`](slides/slide3-sources.md) |
 | Sources and limits of the data | [`README_SOURCES.md`](README_SOURCES.md) |
-| Cross-review | `reviews/review-A.md`, `reviews/review-B.md`, `reviews/review-C.md`: **to be added** (reviewers, what was recomputed, what was found, what was fixed) |
+| Cross-review | [`reviews/review-A.md`](reviews/review-A.md), [`reviews/review-B.md`](reviews/review-B.md), [`reviews/review-C.md`](reviews/review-C.md): technical recalculations prepared; **human reviewer validation pending** |
 | Demonstration video (one call, the verdict, the vote) | **to be added** |

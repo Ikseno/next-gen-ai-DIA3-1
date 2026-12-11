@@ -13,7 +13,7 @@ Comparer économiquement les configurations utilisées pour répondre à vingt q
 3. **Comparaison :** six configurations obligatoires recalculées dans [`td3/results/configuration-comparison-jour.csv`](../td3/results/configuration-comparison-jour.csv) ; vingt décisions par ligne dans [`td3/results/configuration-by-question-jour.csv`](../td3/results/configuration-by-question-jour.csv). Deux configurations supplémentaires (3-of-5 et routage dashboard) figurent en complément.
 4. **Décision :** conserver le routage `pairC-v2.2` pour les montants clients, avec quorum sur les questions simples et contrôle SQL déterministe sur les questions d'âge. Hypothèses : 200 USD par erreur et 2 USD par abstention. Voir [`td3/analysis/decision.md`](../td3/analysis/decision.md) (version aux prix du jour, validée par Mohamed Diawara ; première version de Raphaël aux prix du kit : [`decision-historique-prix-kit.md`](../td3/archive/decision-historique-prix-kit.md)).
 5. **Cas modifié :** retrait complet du 120B, tous ses appels refusés HTTP 404, sans tokens. Nouveau tableau [`td3/results/modified-case-comparison.csv`](../td3/results/modified-case-comparison.csv), analyse [`td3/analysis/modified-case.md`](../td3/analysis/modified-case.md).
-6. **Analyse :** point de bascule laissé en formule et borne inférieure, car les coûts API de certains modèles ne sont pas documentés ; incertitude pour 0 erreur sur 20 évaluée à environ 16,1 % (Wilson 95 %) sous hypothèses simplifiées. Voir [`td3/analysis/analysis.md`](../td3/analysis/analysis.md).
+6. **Analyse :** seuil chiffré de 0,0012445633 USD par erreur entre 20B et 120B ; borne conditionnelle conservée pour le routage (tarifs et contrôles incomplets). Pour 0 erreur sur 20, borne haute Wilson 95 % de 16,11 %, soit 32,2260 USD/question de pénalité à 200 USD par erreur. Le contrôle indépendant reste une condition de livraison, sans supériorité économique démontrée. Voir [`td3/analysis/analysis.md`](../td3/analysis/analysis.md).
 7. **Traçabilité :** chiffres et équations liés aux traces et calculs dans [`td3/slides/slide3-sources.md`](../td3/slides/slide3-sources.md).
 
 ## Résultats principaux
@@ -49,7 +49,7 @@ Les nouvelles tables, le scénario modifié et les documents joints ont été **
 
 ## Prochaines étapes avant rendu
 
-- Revue croisée : déposer `td3/reviews/review-A.md`, `td3/reviews/review-B.md` et `td3/reviews/review-C.md` (relecteurs, ce qui a été recalculé, ce qui a été trouvé, ce qui a été corrigé).
+- Revue croisée : contre-calculs techniques dans [`review-A.md`](../td3/reviews/review-A.md), [`review-B.md`](../td3/reviews/review-B.md) et [`review-C.md`](../td3/reviews/review-C.md). Faire reproduire et valider chaque fichier par les binômes concernés, puis renseigner les relecteurs et dates effectifs.
 - Vidéo de démonstration (un appel, le verdict, le vote) ajoutée au dépôt ou liée depuis `td3/README.md`.
 - Vérifier le dépôt depuis un clone neuf (`python3 td3/scripts/build_td3_replay.py` ne doit modifier aucun fichier), puis reporter l'URL du dépôt, le **hash complet du commit** et le lien vers ce rapport dans Moodle avant le dimanche 13 décembre 2026, 23:59 heure de Paris.
 

@@ -38,6 +38,10 @@ Sur l’échantillon historique, ce routage a répondu correctement aux 20 quest
 
 Le modèle du jour et son quorum donnent aussi de bons résultats lors du rejeu, mais le fichier officiel des prix du jour indique qu'**aucun endpoint n’expose actuellement ce modèle exact**. On peut les comparer comme expériences, **pas les présenter comme configurations immédiatement déployables**.
 
+## Sensibilité économique et incertitude
+
+Le seuil 20B/120B est `0,0012445633 USD/erreur` à fréquences observées fixes et coûts API documentés. À 200 USD par erreur, le 120B est préférable au 20B seul. Pour le routage client, zéro erreur sur vingt donne une borne haute Wilson de 16,11 %, soit `32,2260 USD/question` de pénalité dans le scénario de stress. Le 120B et le routage partagent cette borne ; elle ne permet pas de démontrer que le routage est économiquement supérieur. Nous maintenons la vérification SQL et l'abstention avant livraison lorsque la vérification n'est pas possible, sous réserve de mesurer le coût et le taux d'erreur résiduel en conditions réelles. Voir les calculs dans [`analysis.md`](analysis.md).
+
 ## Cas modifié : retrait du 120B (HTTP 404)
 
 Le fait modifié officiellement est le **retrait de `openai/gpt-oss-120b`**. Chaque tentative vers lui devient HTTP 404, sans réponse, sans tokens ni coût d’API. Il reste cependant dans les panels des quorums et ne vote plus.
@@ -66,7 +70,7 @@ Avec notre routage, la pénalité métier **observée sur les vingt questions** 
 - **C09**, vrai montant **487 980 centimes** : North et Qwen renvoient tous deux **0** malgré des erreurs SQL différentes. Le quorum TD2 fournit donc une réponse **fausse**, avant comme après le retrait du 120B (les deux votants restants donnent encore 0). Le vote ne prouve pas la vérité.
 - Le contrôle SQL ne doit **pas** rejeter systématiquement les zéros : C06 et C14 ont une vraie réponse égale à zéro. Il doit vérifier le sens de la question, les filtres et la référence correcte.
 - Une erreur sur 20 n’est pas un taux d’erreur futur. Même une configuration observée à 20/20 a une incertitude élevée ; borne supérieure de Wilson à 95 % pour **0 échec sur 20 : environ 16,1 %**, sous hypothèses binomiales simplifiées.
-- Pas de projection annuelle chiffrée, ni de point de bascule chiffré exact pour le routage, sans coût API complet et coût des contrôles.
+- Pas de projection annuelle chiffrée, ni de point de bascule exact pour le routage sans coût API complet et coût des contrôles. Un seuil numérique est calculé séparément pour les deux modèles seuls à coûts documentés.
 
 ## Où retrouver chaque résultat
 

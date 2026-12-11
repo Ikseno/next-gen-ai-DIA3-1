@@ -18,3 +18,13 @@
 | Intervalle 95 % pour 0 échec sur 20 | Formule Wilson, détaillée dans [`../analysis/analysis.md`](../analysis/analysis.md), environ 16,1 % borne supérieure sous hypothèses binomiales. |
 
 **Ne pas confondre :** le prix API documenté et la dépense réellement constatée ; le rejeu des traces et un nouvel appel ; le sous-total facturable connu et le coût total ; les réponses des modèles et les sorties d'un contrôle SQL/humain hors simulateur.
+
+## Chiffres à intégrer à la troisième slide lors de sa mise à jour
+
+| Chiffre | Provenance / calcul |
+|---|---|
+| Seuil 20B/120B : 0,0012445633 USD/erreur | [`../analysis/analysis.md`](../analysis/analysis.md) ; [`../results/configuration-comparison-jour.csv`](../results/configuration-comparison-jour.csv), lignes 1 et 2 : (0,007902870 − 0,004169180)/3 |
+| Wilson : 0 à 16,11 % pour 0/20 | [`../analysis/analysis.md`](../analysis/analysis.md), z²/(20+z²) avec z=1,96 |
+| Stress : 32,2260 USD/question | 200 × 0,1611301255, même analyse ; pénalité métier, hors API et contrôles |
+
+Ces chiffres complètent les calculs de la décision ; la cohérence avec le fichier PPTX/PDF doit encore être vérifiée après mise à jour de la slide.
