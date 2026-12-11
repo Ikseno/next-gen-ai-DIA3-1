@@ -1,0 +1,59 @@
+# Rapport TD3 — DIA3-1 (11 décembre 2026)
+
+**Statut : intégration recalculée par assistant ; relecture et validation humaine du groupe encore nécessaires avant commit final.**
+
+## Objectif
+
+Comparer économiquement les configurations utilisées pour répondre à vingt questions sur les ventes d'une boutique : modèles seuls, quorum et routage ; choisir une configuration correspondant au risque d'un **montant affiché à un client** ; recalculer la décision lorsque le modèle GPT-OSS 120B devient indisponible.
+
+## Travail effectivement effectué
+
+1. **Données historiques :** 5 modèles × 20 questions, 106 tentatives HTTP pour 100 réponses finales, six erreurs temporaires HTTP 429 récupérées.
+2. **Données du jour :** prix payants Groq du 02/12/2026 pour les routes 120B et 20B et traces de **Ling 3.0 Flash Sante** (20 cas, 18 réponses correctes, erreurs C18 et C19). Les traces Ling sont un rejeu fourni par l'enseignant (daté du 25/09), et **pas** 20 nouvelles requêtes effectuées pendant ce TD.
+3. **Comparaison :** six configurations obligatoires recalculées dans [`TD3/configuration-comparison-jour.csv`](../TD3/configuration-comparison-jour.csv) ; vingt décisions par ligne dans [`TD3/configuration-by-question-jour.csv`](../TD3/configuration-by-question-jour.csv). Deux configurations supplémentaires (3-of-5 et routage dashboard) figurent en complément.
+4. **Décision :** conserver le routage `pairC-v2.2` pour les montants clients, avec quorum sur les questions simples et contrôle SQL déterministe sur les questions d'âge. Hypothèses : 200 USD par erreur et 2 USD par abstention. Voir [`TD3/decision-proposition-corrigee.md`](../TD3/decision-proposition-corrigee.md) (proposition à valider par Raphaël avant remplacement de son document).
+5. **Cas modifié :** retrait complet du 120B, tous ses appels refusés HTTP 404, sans tokens. Nouveau tableau [`TD3/modified-case-comparison.csv`](../TD3/modified-case-comparison.csv), analyse [`TD3/modified-case.md`](../TD3/modified-case.md).
+6. **Analyse :** point de bascule laissé en formule et borne inférieure, car les coûts API de certains modèles ne sont pas documentés ; incertitude pour 0 erreur sur 20 évaluée à environ 16,1 % (Wilson 95 %) sous hypothèses simplifiées. Voir [`TD3/analysis.md`](../TD3/analysis.md).
+7. **Traçabilité :** chiffres et équations liés aux traces et calculs dans [`TD3/slide3-sources.md`](../TD3/slide3-sources.md).
+
+## Résultats principaux
+
+| Configuration | Avant : correctes / fausses / sans réponse | Après retrait du 120B |
+|---|---|---|
+| 20B seul | 17 / 3 / 0 | 17 / 3 / 0 |
+| 120B seul | 20 / 0 / 0 | 0 / 0 / 20 |
+| Ling seul | 18 / 2 / 0 | 18 / 2 / 0 |
+| Quorum TD2 | 16 / 1 / 3 | 11 / 1 / 8 |
+| Quorum du jour | 20 / 0 / 0 | 15 / 0 / 5 |
+| Routage client | 20 / 0 / 0 | 12 / 0 / 8 |
+
+**C09 est un faux consensus** : North et Qwen s'accordent sur 0, mais la valeur indépendante est 487 980 centimes. Le retrait du 120B ne corrige pas cette erreur. Les huit abstentions supplémentaires de notre routage viennent des questions d'âge à une date spécifiée : la règle n'a plus de modèle de niveau 3, puis prévoit un transfert SQL/humain *hors simulateur*.
+
+## Calcul des coûts et limites
+
+Les frais API équivalents utilisent la formule `tokens_entrée × prix_entrée / 1e6 + tokens_sortie × prix_sortie / 1e6` avec les prix datés du jour. Le raisonnement inclus dans les tokens de sortie n'est pas ajouté une deuxième fois. Un refus HTTP 404 ou 429 avant génération compte comme tentative, mais pas comme consommation de tokens. Les coûts **N/A** restent N/A pour North, Dots et Ling en l'absence de tarif payant du modèle exact ; les sous-totaux payants connus sont publiés séparément. La dépense réelle Groq n'est pas démontrée en l'absence de preuve de forfait, même lorsque le tableau historique mentionne « Groq Free ».
+
+L'échantillon de vingt questions ne permet pas de garantir un taux de fiabilité futur. La règle de routage a été ajustée à partir de ces mêmes traces ; il s'agit d'une observation *in-sample*. Le coût des contrôles SQL, de l'opérateur et de la latence en production n'est pas mesuré. **Ling n'a pas d'endpoint disponible documenté** : son résultat de rejeu ne démontre pas la faisabilité d'un déploiement.
+
+## Contributions déjà déposées dans le dépôt initial
+
+- **Maya Bourrey :** [`TD3/token-audit.csv`](https://github.com/Ikseno/next-gen-ai-DIA3-1/blob/main/TD3/token-audit.csv), audit des appels et tokens.
+- **Marc Chen :** [`TD3/cost-per-call.csv`](https://github.com/Ikseno/next-gen-ai-DIA3-1/blob/main/TD3/cost-per-call.csv) et [`TD3/cost-method.md`](https://github.com/Ikseno/next-gen-ai-DIA3-1/blob/main/TD3/cost-method.md), coûts par appel et preuve des tarifs historiques.
+- **Mohamed Diawara :** [`TD3/configuration-outcomes.csv`](https://github.com/Ikseno/next-gen-ai-DIA3-1/blob/main/TD3/configuration-outcomes.csv), résultats historiques par configuration.
+- **Yasmine Boukrouh :** [`TD3/configuration-comparison.csv`](https://github.com/Ikseno/next-gen-ai-DIA3-1/blob/main/TD3/configuration-comparison.csv) et vérificateur de cohérence, avant intégration du jour.
+- **Raphaël Delavictoire :** [`TD3/decision.md`](https://github.com/Ikseno/next-gen-ai-DIA3-1/blob/main/TD3/decision.md), cas d'usage et recommandation à actualiser.
+- **Dorian Courcelle :** [`TD3/slides.pptx`](https://github.com/Ikseno/next-gen-ai-DIA3-1/blob/main/TD3/slides.pptx), diaporama du cours ; chiffres du jour à réconcilier avec les fichiers.
+- **Alexandre Flavigny :** coordination de la synthèse, relecture finale et intégration du rapport (à confirmer par son auteur).
+
+Les nouvelles tables, le scénario modifié et les documents joints ont été **recalculés avec assistance IA** à partir de la documentation du cours, de vos traces et de votre règle TD2 ; cela ne remplace ni la relecture humaine ni les revues croisées obligatoires.
+
+## Prochaines étapes avant rendu
+
+Faire relire les six lignes modifiées et les prix par les trois binômes ; consigner les vérifications croisées sous forme de fichiers avec le nom du relecteur ; aligner le PowerPoint Dorian avec les tables (sans inférer de tarif pour les modèles sans endpoint) ; copier les fichiers dans le dépôt du groupe et effectuer un commit ; reporter l'URL du dépôt et le **hash du commit exact** dans Moodle avant le dimanche 13 décembre 2026, 23:59 heure de Paris.
+
+## Sources externes des fichiers du jour
+
+- Prix : https://github.com/BaptisteWEH/NextGenAI/blob/main/kit-td1/TD3/day-prices.csv
+- Modèle du jour, CSV intégral (notre dossier contient une projection compacte) : https://github.com/BaptisteWEH/NextGenAI/blob/main/kit-td1/TD3/traces-day-model.csv
+- Cas modifié : https://github.com/BaptisteWEH/NextGenAI/blob/main/kit-td1/TD3/modified-case-en.md
+- Consigne finale pack 2026-12-11-students-8 : https://github.com/BaptisteWEH/NextGenAI/blob/main/kit-td1/TD3/enonce-td3-en.md
