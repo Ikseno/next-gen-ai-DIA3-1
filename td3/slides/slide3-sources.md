@@ -19,7 +19,7 @@
 
 **Ne pas confondre :** le prix API documenté et la dépense réellement constatée ; le rejeu des traces et un nouvel appel ; le sous-total facturable connu et le coût total ; les réponses des modèles et les sorties d'un contrôle SQL/humain hors simulateur.
 
-## Chiffres à intégrer à la troisième slide lors de sa mise à jour
+## Chiffres de la troisième slide (analyse de sensibilité)
 
 | Chiffre | Provenance / calcul |
 |---|---|
@@ -27,4 +27,4 @@
 | Wilson : 0 à 16,11 % pour 0/20 | [`../analysis/analysis.md`](../analysis/analysis.md), z²/(20+z²) avec z=1,96 |
 | Stress : 32,2260 USD/question | 200 × 0,1611301255, même analyse ; pénalité métier, hors API et contrôles |
 
-Ces chiffres complètent les calculs de la décision ; la cohérence avec le fichier PPTX/PDF doit encore être vérifiée après mise à jour de la slide.
+Ces chiffres figurent sur la troisième slide anglaise : seuil 20B/120B et scénario de stress à 200 USD/erreur. La borne Wilson est commune au 120B et au routage ; la supériorité économique du routage n’est pas démontrée. La version française reprend le seuil (slide 5) et le stress (slide 6). Vérifier le rendu avant soumission.

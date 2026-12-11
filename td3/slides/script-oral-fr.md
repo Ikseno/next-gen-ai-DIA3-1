@@ -26,6 +26,8 @@
 
 « Dans le cas modifié, le fournisseur retire GPT-OSS 120B : chaque tentative est refusée par une erreur HTTP 404. Nous avons donc recalculé les mêmes configurations, sans relancer les modèles. Le quorum du jour passe de vingt à quinze bonnes réponses, avec cinq abstentions. Notre routage client passe de vingt à douze bonnes réponses, avec huit abstentions, mais aucune mauvaise valeur livrée. Pour notre cas d'usage, un chiffre affiché à un client, nous préférons conserver un routage qui bloque la réponse lorsqu'elle n'est pas vérifiée, et qui transfère les questions d'âge vers un contrôle SQL indépendant. Le coût total exact reste incomplet, et le nouveau modèle n'a pas d'endpoint disponible documenté. »
 
+**Complément de décision (slides 5–6, environ 20 s).** « Entre les deux modèles seuls, le seuil est de 0,001245 dollar par erreur : au-dessus, le 120B devient moins coûteux, à fréquences observées fixes. Avec notre hypothèse de 200 dollars, on est très au-dessus. Mais zéro erreur sur vingt donne une borne haute de Wilson de 16,1 %, soit 32,23 dollars de pénalité par question, aussi bien pour le 120B que pour le routage. Nous gardons le contrôle SQL pour sécuriser les montants clients ; nous ne prétendons pas avoir prouvé que le routage est moins coûteux. »
+
 ## Questions probables
 
 **Pourquoi les deux quorums ne sont-ils pas toujours plus fiables qu'un seul modèle ?** Parce que plusieurs modèles peuvent produire la même erreur, comme North et Qwen sur C09 ; un accord n'est pas une preuve de vérité.
