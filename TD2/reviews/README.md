@@ -4,9 +4,9 @@ Each pair's work is reviewed by the two other pairs, with **at least two reviewe
 
 | Reviewed pair → | A (vote) | B (wrong consensus) | C (routing rule) |
 |---|---|---|---|
-| reviewed by A | — | [`review-B-by-A.md`](review-B-by-A.md) | [`review-C-by-A.md`](review-C-by-A.md) |
-| reviewed by B | [`review-A-by-B.md`](review-A-by-B.md) | — | [`review-C-by-B.md`](review-C-by-B.md) |
-| reviewed by C | [`review-A-by-C.md`](review-A-by-C.md) | [`review-B-by-C.md`](review-B-by-C.md) | — |
+| reviewed by A | — | [`../B-consensus/review-B-by-A.md`](../B-consensus/review-B-by-A.md) | [`../C-routing/review-C-by-A.md`](../C-routing/review-C-by-A.md) |
+| reviewed by B | [`../A-quorum/review-A-by-B.md`](../A-quorum/review-A-by-B.md) | — | [`../C-routing/review-C-by-B.md`](../C-routing/review-C-by-B.md) |
+| reviewed by C | [`../A-quorum/review-A-by-C.md`](../A-quorum/review-A-by-C.md) | [`../B-consensus/review-B-by-C.md`](../B-consensus/review-B-by-C.md) | — |
 
 Pairs: **A** Alexandre, Maya (`vote_k_sur_n`, 2-of-3 vs 3-of-5) · **B** Yasmine, Marc, Mohamed (wrong consensus C08 and C09) · **C** Dorian, Raphaël (routing rule, simulator).
 

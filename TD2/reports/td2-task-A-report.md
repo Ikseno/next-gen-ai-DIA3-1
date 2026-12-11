@@ -34,7 +34,7 @@ For the 20-case offline comparison, a proposal is also excluded *before voting* 
 | 2-of-3 | 16 | 1 | 3 | 20 |
 | 3-of-5 | 17 | 0 | 3 | 20 |
 
-The full per-case table with reference values, vote counts, agreeing model names, and a decision-change explanation is in **`TD2/reports/td2-task-A-comparison.csv`**.
+The full per-case table with reference values, vote counts, agreeing model names, and a decision-change explanation is in **`td2/reports/td2-task-A-comparison.csv`**.
 
 ### Four decisions that change
 
@@ -60,11 +60,11 @@ These are **four changes out of 20 cases**. In the remaining 16 cases, the accep
 Run from the repository root:
 
 ```powershell
-python TD2/pair-A/atelier-vote.py
-python TD2/pair-A/td2_compare_votes.py
+python td2/A-quorum/atelier-vote.py
+python td2/A-quorum/td2_compare_votes.py
 ```
 
-Inputs: `TD1/results/traces-td1.csv` and `TD1/reference-td1.csv`.  
+Inputs: `td1/results/traces-td1.csv` and `td1/reference-td1.csv`.  
 Outputs: `reports/td2-vote-synthetic.jsonl`, `reports/td2-vote-real.jsonl`, and `reports/td2-task-A-comparison.csv`.
 
 The synthetic cases and the recorded TD1 traces are clearly labelled as **simulation** and **real replay**, respectively. No live model calls were made during TD2. The results were checked against the offline test outputs and the course's voting contract.
@@ -75,7 +75,7 @@ The synthetic cases and the recorded TD1 traces are clearly labelled as **simula
 - [x] Verified the comparison covers C01-C20 and changes only on C08, C09, C15 and C17.
 - [x] Cross-checked C09's different faulty SQL clauses with Pair B's analysis.
 - [x] Checked the official TD2 assignment's required technical artefacts.
-- [x] Obtained documented cross-reviews from [Pair B](../reviews/review-A-by-B.md) and [Pair C](../reviews/review-A-by-C.md).
+- [x] Obtained documented cross-reviews from [Pair B](../A-quorum/review-A-by-B.md) and [Pair C](../A-quorum/review-A-by-C.md).
 - [ ] Confirm the final Moodle submission and any remaining individual approvals required by the instructor.
 
 These checks reflect the completed technical evidence and cross-review

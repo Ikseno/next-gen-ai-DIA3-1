@@ -29,7 +29,7 @@ Seven members for eight roles: F and G are held by the same person. Roles rotate
 
 ## Files of TD 1
 
-Paths below are relative to this `TD1/` folder. The repository overview is in the [root README](../README.md).
+Paths below are relative to this `td1/` folder. The repository overview is in the [root README](../README.md).
 
 | Path | Content |
 |---|---|
@@ -43,7 +43,7 @@ Paths below are relative to this `TD1/` folder. The repository overview is in th
 | `state/state-X.jsonl` | State files of the runs (one line per attempt) |
 | `explanation/explanations-X.csv` | Explanation of every final result of model X, written by its operator |
 | `prompt/ai-assistance/` | AI-assistance disclosure: prompts each member sent to an AI assistant, and what was checked |
-| `reports/td1.md` | TD 1 session report of the sub-group |
+| `../reports/td1.md` | TD 1 session report of the sub-group |
 | `reports/contribution-*.md` | Individual contribution of each of the seven members |
 | `skeleton-multi-llm-en.py` | The kit's orchestrator, unchanged (identical to the 14 October kit) |
 

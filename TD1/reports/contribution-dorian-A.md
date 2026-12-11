@@ -63,7 +63,7 @@ python skeleton-multi-llm-en.py --run --models groq:openai/gpt-oss-120b --state 
 - Reviewed the repository against the assessment sheet and the hand-in page, and reported to the group:
   - the first draft of the report described a different run (A 17/20, E 10/20, 123 attempts, HTTP 403s, a modified runner, broken `../td1/` links);
   - `trace/traces-td1.csv` had been re-saved by Excel with `;` separators (717 text lines, because the SQL contains line breaks; read with `;` it holds the same 106 rows, with timestamps cut to the minute — it was later moved out of the deliverables);
-  - missing items: `reports/` path, cross-check record, `traces-td1.jsonl`, AI-assistance files.
+  - missing items: `../../reports/` path, cross-check record, `traces-td1.jsonl`, AI-assistance files.
 
   The report was rewritten and the corrupted file deleted.
 

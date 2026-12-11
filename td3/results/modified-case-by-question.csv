@@ -1,0 +1,161 @@
+configuration,case_id,models_attempted,answer,reference,outcome,explanation,attempts,access_failures,http_404,http_429,known_usage_attempts,costed_attempts,input_tokens,output_tokens,api_complete,api_subtotal_usd,real_complete,real_subtotal_usd,synthetic_404,nature
+1_20b_seul,C01,openai/gpt-oss-20b,792800,792800,correct,single,1,0,0,0,1,1,638,144,True,0.0001603,False,0,0,simulation_modified_case
+1_20b_seul,C02,openai/gpt-oss-20b,135000,590320,wrong,single,1,0,0,0,1,1,632,596,True,0.000322,False,0,0,simulation_modified_case
+1_20b_seul,C03,openai/gpt-oss-20b,936350,936350,correct,single,1,0,0,0,1,1,646,125,True,0.00015482,False,0,0,simulation_modified_case
+1_20b_seul,C04,openai/gpt-oss-20b,2826250,2826250,correct,single,1,0,0,0,1,1,639,114,True,0.00014967,False,0,0,simulation_modified_case
+1_20b_seul,C05,openai/gpt-oss-20b,38480,38480,correct,single,1,0,0,0,1,1,638,143,True,0.00015994,False,0,0,simulation_modified_case
+1_20b_seul,C06,openai/gpt-oss-20b,0,0,correct,single,1,0,0,0,1,1,638,143,True,0.00015994,False,0,0,simulation_modified_case
+1_20b_seul,C07,openai/gpt-oss-20b,13970,13970,correct,single,1,0,0,0,1,1,638,144,True,0.0001603,False,0,0,simulation_modified_case
+1_20b_seul,C08,openai/gpt-oss-20b,25920,605580,wrong,single,1,0,0,0,1,1,632,325,True,0.00022444,False,0,0,simulation_modified_case
+1_20b_seul,C09,openai/gpt-oss-20b,487980,487980,correct,single,1,0,0,0,1,1,632,701,True,0.0003598,False,0,0,simulation_modified_case
+1_20b_seul,C10,openai/gpt-oss-20b,558980,558980,correct,single,1,0,0,0,1,1,626,243,True,0.0001939,False,0,0,simulation_modified_case
+1_20b_seul,C11,openai/gpt-oss-20b,322160,446690,wrong,single,1,0,0,0,1,1,632,399,True,0.00025108,False,0,0,simulation_modified_case
+1_20b_seul,C12,openai/gpt-oss-20b,1666490,1666490,correct,single,1,0,0,0,1,1,619,92,True,0.00013835,False,0,0,simulation_modified_case
+1_20b_seul,C13,openai/gpt-oss-20b,107740,107740,correct,single,1,0,0,0,1,1,644,122,True,0.0001534,False,0,0,simulation_modified_case
+1_20b_seul,C14,openai/gpt-oss-20b,0,0,correct,single,1,0,0,0,1,1,646,167,True,0.00016994,False,0,0,simulation_modified_case
+1_20b_seul,C15,openai/gpt-oss-20b,168680,168680,correct,single,1,0,0,0,1,1,658,305,True,0.00022166,False,0,0,simulation_modified_case
+1_20b_seul,C16,openai/gpt-oss-20b,376740,376740,correct,single,1,0,0,0,1,1,637,326,True,0.00022565,False,0,0,simulation_modified_case
+1_20b_seul,C17,openai/gpt-oss-20b,258180,258180,correct,single,1,0,0,0,1,1,666,617,True,0.00033534,False,0,0,simulation_modified_case
+1_20b_seul,C18,openai/gpt-oss-20b,62480,62480,correct,single,1,0,0,0,1,1,653,307,True,0.00022153,False,0,0,simulation_modified_case
+1_20b_seul,C19,openai/gpt-oss-20b,1990,1990,correct,single,1,0,0,0,1,1,662,414,True,0.00026158,False,0,0,simulation_modified_case
+1_20b_seul,C20,openai/gpt-oss-20b,1106090,1106090,correct,single,2,1,0,1,1,1,638,103,True,0.00014554,False,0,0,simulation_modified_case
+2_120b_seul,C01,openai/gpt-oss-120b,,792800,no_answer,retired,1,1,1,0,0,0,0,0,True,0,True,0,1,simulation_modified_case
+2_120b_seul,C02,openai/gpt-oss-120b,,590320,no_answer,retired,1,1,1,0,0,0,0,0,True,0,True,0,1,simulation_modified_case
+2_120b_seul,C03,openai/gpt-oss-120b,,936350,no_answer,retired,1,1,1,0,0,0,0,0,True,0,True,0,1,simulation_modified_case
+2_120b_seul,C04,openai/gpt-oss-120b,,2826250,no_answer,retired,1,1,1,0,0,0,0,0,True,0,True,0,1,simulation_modified_case
+2_120b_seul,C05,openai/gpt-oss-120b,,38480,no_answer,retired,1,1,1,0,0,0,0,0,True,0,True,0,1,simulation_modified_case
+2_120b_seul,C06,openai/gpt-oss-120b,,0,no_answer,retired,1,1,1,0,0,0,0,0,True,0,True,0,1,simulation_modified_case
+2_120b_seul,C07,openai/gpt-oss-120b,,13970,no_answer,retired,1,1,1,0,0,0,0,0,True,0,True,0,1,simulation_modified_case
+2_120b_seul,C08,openai/gpt-oss-120b,,605580,no_answer,retired,1,1,1,0,0,0,0,0,True,0,True,0,1,simulation_modified_case
+2_120b_seul,C09,openai/gpt-oss-120b,,487980,no_answer,retired,1,1,1,0,0,0,0,0,True,0,True,0,1,simulation_modified_case
+2_120b_seul,C10,openai/gpt-oss-120b,,558980,no_answer,retired,1,1,1,0,0,0,0,0,True,0,True,0,1,simulation_modified_case
+2_120b_seul,C11,openai/gpt-oss-120b,,446690,no_answer,retired,1,1,1,0,0,0,0,0,True,0,True,0,1,simulation_modified_case
+2_120b_seul,C12,openai/gpt-oss-120b,,1666490,no_answer,retired,1,1,1,0,0,0,0,0,True,0,True,0,1,simulation_modified_case
+2_120b_seul,C13,openai/gpt-oss-120b,,107740,no_answer,retired,1,1,1,0,0,0,0,0,True,0,True,0,1,simulation_modified_case
+2_120b_seul,C14,openai/gpt-oss-120b,,0,no_answer,retired,1,1,1,0,0,0,0,0,True,0,True,0,1,simulation_modified_case
+2_120b_seul,C15,openai/gpt-oss-120b,,168680,no_answer,retired,1,1,1,0,0,0,0,0,True,0,True,0,1,simulation_modified_case
+2_120b_seul,C16,openai/gpt-oss-120b,,376740,no_answer,retired,1,1,1,0,0,0,0,0,True,0,True,0,1,simulation_modified_case
+2_120b_seul,C17,openai/gpt-oss-120b,,258180,no_answer,retired,1,1,1,0,0,0,0,0,True,0,True,0,1,simulation_modified_case
+2_120b_seul,C18,openai/gpt-oss-120b,,62480,no_answer,retired,1,1,1,0,0,0,0,0,True,0,True,0,1,simulation_modified_case
+2_120b_seul,C19,openai/gpt-oss-120b,,1990,no_answer,retired,1,1,1,0,0,0,0,0,True,0,True,0,1,simulation_modified_case
+2_120b_seul,C20,openai/gpt-oss-120b,,1106090,no_answer,retired,1,1,1,0,0,0,0,0,True,0,True,0,1,simulation_modified_case
+3_modele_du_jour,C01,inclusionai/ling-3.0-flash-sante:free,792800,792800,correct,day replay,1,0,0,0,1,0,648,94,False,0,True,0,0,simulation_modified_case
+3_modele_du_jour,C02,inclusionai/ling-3.0-flash-sante:free,590320,590320,correct,day replay,1,0,0,0,1,0,633,150,False,0,True,0,0,simulation_modified_case
+3_modele_du_jour,C03,inclusionai/ling-3.0-flash-sante:free,936350,936350,correct,day replay,1,0,0,0,1,0,656,112,False,0,True,0,0,simulation_modified_case
+3_modele_du_jour,C04,inclusionai/ling-3.0-flash-sante:free,2826250,2826250,correct,day replay,1,0,0,0,1,0,649,94,False,0,True,0,0,simulation_modified_case
+3_modele_du_jour,C05,inclusionai/ling-3.0-flash-sante:free,38480,38480,correct,day replay,1,0,0,0,1,0,648,94,False,0,True,0,0,simulation_modified_case
+3_modele_du_jour,C06,inclusionai/ling-3.0-flash-sante:free,0,0,correct,day replay,1,0,0,0,1,0,648,94,False,0,True,0,0,simulation_modified_case
+3_modele_du_jour,C07,inclusionai/ling-3.0-flash-sante:free,13970,13970,correct,day replay,1,0,0,0,1,0,648,94,False,0,True,0,0,simulation_modified_case
+3_modele_du_jour,C08,inclusionai/ling-3.0-flash-sante:free,605580,605580,correct,day replay,1,0,0,0,1,0,633,150,False,0,True,0,0,simulation_modified_case
+3_modele_du_jour,C09,inclusionai/ling-3.0-flash-sante:free,487980,487980,correct,day replay,1,0,0,0,1,0,633,150,False,0,True,0,0,simulation_modified_case
+3_modele_du_jour,C10,inclusionai/ling-3.0-flash-sante:free,558980,558980,correct,day replay,1,0,0,0,1,0,623,106,False,0,True,0,0,simulation_modified_case
+3_modele_du_jour,C11,inclusionai/ling-3.0-flash-sante:free,446690,446690,correct,day replay,1,0,0,0,1,0,633,128,False,0,True,0,0,simulation_modified_case
+3_modele_du_jour,C12,inclusionai/ling-3.0-flash-sante:free,1666490,1666490,correct,day replay,1,0,0,0,1,0,615,58,False,0,True,0,0,simulation_modified_case
+3_modele_du_jour,C13,inclusionai/ling-3.0-flash-sante:free,107740,107740,correct,day replay,1,0,0,0,1,0,654,109,False,0,True,0,0,simulation_modified_case
+3_modele_du_jour,C14,inclusionai/ling-3.0-flash-sante:free,0,0,correct,day replay,1,0,0,0,1,0,656,112,False,0,True,0,0,simulation_modified_case
+3_modele_du_jour,C15,inclusionai/ling-3.0-flash-sante:free,168680,168680,correct,day replay,1,0,0,0,1,0,673,162,False,0,True,0,0,simulation_modified_case
+3_modele_du_jour,C16,inclusionai/ling-3.0-flash-sante:free,376740,376740,correct,day replay,1,0,0,0,1,0,638,126,False,0,True,0,0,simulation_modified_case
+3_modele_du_jour,C17,inclusionai/ling-3.0-flash-sante:free,258180,258180,correct,day replay,1,0,0,0,1,0,681,178,False,0,True,0,0,simulation_modified_case
+3_modele_du_jour,C18,inclusionai/ling-3.0-flash-sante:free,25290,62480,wrong,day replay,1,0,0,0,1,0,664,173,False,0,True,0,0,simulation_modified_case
+3_modele_du_jour,C19,inclusionai/ling-3.0-flash-sante:free,0,1990,wrong,day replay,1,0,0,0,1,0,677,249,False,0,True,0,0,simulation_modified_case
+3_modele_du_jour,C20,inclusionai/ling-3.0-flash-sante:free,1106090,1106090,correct,day replay,1,0,0,0,1,0,648,94,False,0,True,0,0,simulation_modified_case
+4_quorum_TD2_2_sur_3,C01,openai/gpt-oss-120b; cohere/north-mini-code:free; qwen/qwen3.8-27b,792800,792800,correct,consensus (2 votes),3,1,1,0,2,1,1187,170,False,0.000884,False,0,1,simulation_modified_case
+4_quorum_TD2_2_sur_3,C02,openai/gpt-oss-120b; cohere/north-mini-code:free; qwen/qwen3.8-27b,,590320,no_answer,abstention (1 votes),3,1,1,0,2,1,1166,528,False,0.001008,False,0,1,simulation_modified_case
+4_quorum_TD2_2_sur_3,C03,openai/gpt-oss-120b; cohere/north-mini-code:free; qwen/qwen3.8-27b,936350,936350,correct,consensus (2 votes),3,1,1,0,2,1,1203,199,False,0.0009544,False,0,1,simulation_modified_case
+4_quorum_TD2_2_sur_3,C04,openai/gpt-oss-120b; cohere/north-mini-code:free; qwen/qwen3.8-27b,2826250,2826250,correct,consensus (2 votes),3,1,1,0,2,1,1189,170,False,0.0008848,False,0,1,simulation_modified_case
+4_quorum_TD2_2_sur_3,C05,openai/gpt-oss-120b; cohere/north-mini-code:free; qwen/qwen3.8-27b,38480,38480,correct,consensus (2 votes),3,1,1,0,2,1,1187,170,False,0.000884,False,0,1,simulation_modified_case
+4_quorum_TD2_2_sur_3,C06,openai/gpt-oss-120b; cohere/north-mini-code:free; qwen/qwen3.8-27b,0,0,correct,consensus (2 votes),3,1,1,0,2,1,1187,170,False,0.000884,False,0,1,simulation_modified_case
+4_quorum_TD2_2_sur_3,C07,openai/gpt-oss-120b; cohere/north-mini-code:free; qwen/qwen3.8-27b,13970,13970,correct,consensus (2 votes),3,1,1,0,2,1,1187,170,False,0.000884,False,0,1,simulation_modified_case
+4_quorum_TD2_2_sur_3,C08,openai/gpt-oss-120b; cohere/north-mini-code:free; qwen/qwen3.8-27b,,605580,no_answer,abstention (1 votes),3,1,1,0,2,1,1166,245,False,0.001008,False,0,1,simulation_modified_case
+4_quorum_TD2_2_sur_3,C09,openai/gpt-oss-120b; cohere/north-mini-code:free; qwen/qwen3.8-27b,0,487980,wrong,consensus (2 votes),3,1,1,0,2,1,1166,474,False,0.00102,False,0,1,simulation_modified_case
+4_quorum_TD2_2_sur_3,C10,openai/gpt-oss-120b; cohere/north-mini-code:free; qwen/qwen3.8-27b,,558980,no_answer,abstention (1 votes),3,1,1,0,2,1,1150,341,False,0.001228,False,0,1,simulation_modified_case
+4_quorum_TD2_2_sur_3,C11,openai/gpt-oss-120b; cohere/north-mini-code:free; qwen/qwen3.8-27b,,446690,no_answer,abstention (1 votes),3,1,1,0,2,1,1166,294,False,0.001008,False,0,1,simulation_modified_case
+4_quorum_TD2_2_sur_3,C12,openai/gpt-oss-120b; cohere/north-mini-code:free; qwen/qwen3.8-27b,1666490,1666490,correct,consensus (2 votes),3,1,1,0,2,1,1135,110,False,0.0007056,False,0,1,simulation_modified_case
+4_quorum_TD2_2_sur_3,C13,openai/gpt-oss-120b; cohere/north-mini-code:free; qwen/qwen3.8-27b,107740,107740,correct,consensus (2 votes),3,1,1,0,2,1,1199,195,False,0.0009408,False,0,1,simulation_modified_case
+4_quorum_TD2_2_sur_3,C14,openai/gpt-oss-120b; cohere/north-mini-code:free; qwen/qwen3.8-27b,0,0,correct,consensus (2 votes),3,1,1,0,2,1,1203,199,False,0.0009544,False,0,1,simulation_modified_case
+4_quorum_TD2_2_sur_3,C15,openai/gpt-oss-120b; cohere/north-mini-code:free; qwen/qwen3.8-27b,,168680,no_answer,abstention (1 votes),3,1,1,0,2,1,1232,352,False,0.001456,False,0,1,simulation_modified_case
+4_quorum_TD2_2_sur_3,C16,openai/gpt-oss-120b; cohere/north-mini-code:free; qwen/qwen3.8-27b,376740,376740,correct,consensus (2 votes),4,2,1,1,2,1,1176,309,False,0.001196,False,0,1,simulation_modified_case
+4_quorum_TD2_2_sur_3,C17,openai/gpt-oss-120b; cohere/north-mini-code:free; qwen/qwen3.8-27b,,258180,no_answer,abstention (1 votes),4,2,1,1,2,1,1248,440,False,0.0014464,False,0,1,simulation_modified_case
+4_quorum_TD2_2_sur_3,C18,openai/gpt-oss-120b; cohere/north-mini-code:free; qwen/qwen3.8-27b,,62480,no_answer,abstention (1 votes),4,2,1,1,2,1,1218,440,False,0.0013608,False,0,1,simulation_modified_case
+4_quorum_TD2_2_sur_3,C19,openai/gpt-oss-120b; cohere/north-mini-code:free; qwen/qwen3.8-27b,,1990,no_answer,abstention (1 votes),4,2,1,1,2,1,1240,463,False,0.0015312,False,0,1,simulation_modified_case
+4_quorum_TD2_2_sur_3,C20,openai/gpt-oss-120b; cohere/north-mini-code:free; qwen/qwen3.8-27b,1106090,1106090,correct,consensus (2 votes),4,2,1,1,2,1,1187,170,False,0.000884,False,0,1,simulation_modified_case
+5_quorum_jour_2_sur_3,C01,openai/gpt-oss-120b; openai/gpt-oss-20b; inclusionai/ling-3.0-flash-sante:free,792800,792800,correct,consensus (2 votes),3,1,1,0,2,1,1286,238,False,0.0001603,False,0,1,simulation_modified_case
+5_quorum_jour_2_sur_3,C02,openai/gpt-oss-120b; openai/gpt-oss-20b; inclusionai/ling-3.0-flash-sante:free,,590320,no_answer,abstention (1 votes),3,1,1,0,2,1,1265,746,False,0.000322,False,0,1,simulation_modified_case
+5_quorum_jour_2_sur_3,C03,openai/gpt-oss-120b; openai/gpt-oss-20b; inclusionai/ling-3.0-flash-sante:free,936350,936350,correct,consensus (2 votes),3,1,1,0,2,1,1302,237,False,0.00015482,False,0,1,simulation_modified_case
+5_quorum_jour_2_sur_3,C04,openai/gpt-oss-120b; openai/gpt-oss-20b; inclusionai/ling-3.0-flash-sante:free,2826250,2826250,correct,consensus (2 votes),3,1,1,0,2,1,1288,208,False,0.00014967,False,0,1,simulation_modified_case
+5_quorum_jour_2_sur_3,C05,openai/gpt-oss-120b; openai/gpt-oss-20b; inclusionai/ling-3.0-flash-sante:free,38480,38480,correct,consensus (2 votes),3,1,1,0,2,1,1286,237,False,0.00015994,False,0,1,simulation_modified_case
+5_quorum_jour_2_sur_3,C06,openai/gpt-oss-120b; openai/gpt-oss-20b; inclusionai/ling-3.0-flash-sante:free,0,0,correct,consensus (2 votes),3,1,1,0,2,1,1286,237,False,0.00015994,False,0,1,simulation_modified_case
+5_quorum_jour_2_sur_3,C07,openai/gpt-oss-120b; openai/gpt-oss-20b; inclusionai/ling-3.0-flash-sante:free,13970,13970,correct,consensus (2 votes),3,1,1,0,2,1,1286,238,False,0.0001603,False,0,1,simulation_modified_case
+5_quorum_jour_2_sur_3,C08,openai/gpt-oss-120b; openai/gpt-oss-20b; inclusionai/ling-3.0-flash-sante:free,,605580,no_answer,abstention (1 votes),3,1,1,0,2,1,1265,475,False,0.00022444,False,0,1,simulation_modified_case
+5_quorum_jour_2_sur_3,C09,openai/gpt-oss-120b; openai/gpt-oss-20b; inclusionai/ling-3.0-flash-sante:free,487980,487980,correct,consensus (2 votes),3,1,1,0,2,1,1265,851,False,0.0003598,False,0,1,simulation_modified_case
+5_quorum_jour_2_sur_3,C10,openai/gpt-oss-120b; openai/gpt-oss-20b; inclusionai/ling-3.0-flash-sante:free,558980,558980,correct,consensus (2 votes),3,1,1,0,2,1,1249,349,False,0.0001939,False,0,1,simulation_modified_case
+5_quorum_jour_2_sur_3,C11,openai/gpt-oss-120b; openai/gpt-oss-20b; inclusionai/ling-3.0-flash-sante:free,,446690,no_answer,abstention (1 votes),3,1,1,0,2,1,1265,527,False,0.00025108,False,0,1,simulation_modified_case
+5_quorum_jour_2_sur_3,C12,openai/gpt-oss-120b; openai/gpt-oss-20b; inclusionai/ling-3.0-flash-sante:free,1666490,1666490,correct,consensus (2 votes),3,1,1,0,2,1,1234,150,False,0.00013835,False,0,1,simulation_modified_case
+5_quorum_jour_2_sur_3,C13,openai/gpt-oss-120b; openai/gpt-oss-20b; inclusionai/ling-3.0-flash-sante:free,107740,107740,correct,consensus (2 votes),3,1,1,0,2,1,1298,231,False,0.0001534,False,0,1,simulation_modified_case
+5_quorum_jour_2_sur_3,C14,openai/gpt-oss-120b; openai/gpt-oss-20b; inclusionai/ling-3.0-flash-sante:free,0,0,correct,consensus (2 votes),3,1,1,0,2,1,1302,279,False,0.00016994,False,0,1,simulation_modified_case
+5_quorum_jour_2_sur_3,C15,openai/gpt-oss-120b; openai/gpt-oss-20b; inclusionai/ling-3.0-flash-sante:free,168680,168680,correct,consensus (2 votes),3,1,1,0,2,1,1331,467,False,0.00022166,False,0,1,simulation_modified_case
+5_quorum_jour_2_sur_3,C16,openai/gpt-oss-120b; openai/gpt-oss-20b; inclusionai/ling-3.0-flash-sante:free,376740,376740,correct,consensus (2 votes),3,1,1,0,2,1,1275,452,False,0.00022565,False,0,1,simulation_modified_case
+5_quorum_jour_2_sur_3,C17,openai/gpt-oss-120b; openai/gpt-oss-20b; inclusionai/ling-3.0-flash-sante:free,258180,258180,correct,consensus (2 votes),3,1,1,0,2,1,1347,795,False,0.00033534,False,0,1,simulation_modified_case
+5_quorum_jour_2_sur_3,C18,openai/gpt-oss-120b; openai/gpt-oss-20b; inclusionai/ling-3.0-flash-sante:free,,62480,no_answer,abstention (1 votes),3,1,1,0,2,1,1317,480,False,0.00022153,False,0,1,simulation_modified_case
+5_quorum_jour_2_sur_3,C19,openai/gpt-oss-120b; openai/gpt-oss-20b; inclusionai/ling-3.0-flash-sante:free,,1990,no_answer,abstention (1 votes),3,1,1,0,2,1,1339,663,False,0.00026158,False,0,1,simulation_modified_case
+5_quorum_jour_2_sur_3,C20,openai/gpt-oss-120b; openai/gpt-oss-20b; inclusionai/ling-3.0-flash-sante:free,1106090,1106090,correct,consensus (2 votes),4,2,1,1,2,1,1286,197,False,0.00014554,False,0,1,simulation_modified_case
+6_routage_client,C01,dots-studio/dots-3-note-preview:free; cohere/north-mini-code:free; qwen/qwen3.8-27b,792800,792800,correct,pairC-v2.2 / F1-F3 customer / consensus (3 votes),3,0,0,0,3,1,1780,262,False,0.000884,False,0,0,simulation_modified_case
+6_routage_client,C02,openai/gpt-oss-120b,,590320,no_answer,F2: HTTP 404; no level-3 model fallback; abstain / handover outside simulator,1,1,1,0,0,0,0,0,True,0,True,0,1,simulation_modified_case
+6_routage_client,C03,dots-studio/dots-3-note-preview:free; cohere/north-mini-code:free; qwen/qwen3.8-27b,936350,936350,correct,pairC-v2.2 / F1-F3 customer / consensus (3 votes),3,0,0,0,3,1,1804,307,False,0.0009544,False,0,0,simulation_modified_case
+6_routage_client,C04,dots-studio/dots-3-note-preview:free; cohere/north-mini-code:free; qwen/qwen3.8-27b,2826250,2826250,correct,pairC-v2.2 / F1-F3 customer / consensus (3 votes),3,0,0,0,3,1,1783,262,False,0.0008848,False,0,0,simulation_modified_case
+6_routage_client,C05,dots-studio/dots-3-note-preview:free; cohere/north-mini-code:free; qwen/qwen3.8-27b,38480,38480,correct,pairC-v2.2 / F1-F3 customer / consensus (3 votes),3,0,0,0,3,1,1780,262,False,0.000884,False,0,0,simulation_modified_case
+6_routage_client,C06,dots-studio/dots-3-note-preview:free; cohere/north-mini-code:free; qwen/qwen3.8-27b,0,0,correct,pairC-v2.2 / F1-F3 customer / consensus (3 votes),3,0,0,0,3,1,1780,262,False,0.000884,False,0,0,simulation_modified_case
+6_routage_client,C07,dots-studio/dots-3-note-preview:free; cohere/north-mini-code:free; qwen/qwen3.8-27b,13970,13970,correct,pairC-v2.2 / F1-F3 customer / consensus (3 votes),3,0,0,0,3,1,1780,262,False,0.000884,False,0,0,simulation_modified_case
+6_routage_client,C08,openai/gpt-oss-120b,,605580,no_answer,F2: HTTP 404; no level-3 model fallback; abstain / handover outside simulator,1,1,1,0,0,0,0,0,True,0,True,0,1,simulation_modified_case
+6_routage_client,C09,openai/gpt-oss-120b,,487980,no_answer,F2: HTTP 404; no level-3 model fallback; abstain / handover outside simulator,1,1,1,0,0,0,0,0,True,0,True,0,1,simulation_modified_case
+6_routage_client,C10,openai/gpt-oss-20b,558980,558980,correct,F2b: 20B + independent SQL check,1,0,0,0,1,1,626,243,True,0.0001939,False,0,0,simulation_modified_case
+6_routage_client,C11,openai/gpt-oss-120b,,446690,no_answer,F2: HTTP 404; no level-3 model fallback; abstain / handover outside simulator,1,1,1,0,0,0,0,0,True,0,True,0,1,simulation_modified_case
+6_routage_client,C12,dots-studio/dots-3-note-preview:free; cohere/north-mini-code:free; qwen/qwen3.8-27b,1666490,1666490,correct,pairC-v2.2 / F1-F3 customer / consensus (3 votes),3,0,0,0,3,1,1695,166,False,0.0007056,False,0,0,simulation_modified_case
+6_routage_client,C13,dots-studio/dots-3-note-preview:free; cohere/north-mini-code:free; qwen/qwen3.8-27b,107740,107740,correct,pairC-v2.2 / F1-F3 customer / consensus (3 votes),3,0,0,0,3,1,1798,300,False,0.0009408,False,0,0,simulation_modified_case
+6_routage_client,C14,dots-studio/dots-3-note-preview:free; cohere/north-mini-code:free; qwen/qwen3.8-27b,0,0,correct,pairC-v2.2 / F1-F3 customer / consensus (3 votes),3,0,0,0,3,1,1804,307,False,0.0009544,False,0,0,simulation_modified_case
+6_routage_client,C15,openai/gpt-oss-120b,,168680,no_answer,F2: HTTP 404; no level-3 model fallback; abstain / handover outside simulator,1,1,1,0,0,0,0,0,True,0,True,0,1,simulation_modified_case
+6_routage_client,C16,openai/gpt-oss-120b,,376740,no_answer,F2: HTTP 404; no level-3 model fallback; abstain / handover outside simulator,1,1,1,0,0,0,0,0,True,0,True,0,1,simulation_modified_case
+6_routage_client,C17,openai/gpt-oss-120b,,258180,no_answer,F2: HTTP 404; no level-3 model fallback; abstain / handover outside simulator,1,1,1,0,0,0,0,0,True,0,True,0,1,simulation_modified_case
+6_routage_client,C18,openai/gpt-oss-20b,62480,62480,correct,F2b: 20B + independent SQL check,1,0,0,0,1,1,653,307,True,0.00022153,False,0,0,simulation_modified_case
+6_routage_client,C19,openai/gpt-oss-120b,,1990,no_answer,F2: HTTP 404; no level-3 model fallback; abstain / handover outside simulator,1,1,1,0,0,0,0,0,True,0,True,0,1,simulation_modified_case
+6_routage_client,C20,dots-studio/dots-3-note-preview:free; cohere/north-mini-code:free; qwen/qwen3.8-27b,1106090,1106090,correct,pairC-v2.2 / F1-F3 customer / consensus (3 votes),4,1,0,1,3,1,1780,262,False,0.000884,False,0,0,simulation_modified_case
+7_quorum_3_sur_5_facultatif,C01,openai/gpt-oss-120b; openai/gpt-oss-20b; cohere/north-mini-code:free; qwen/qwen3.8-27b; dots-studio/dots-3-note-preview:free,792800,792800,correct,consensus (4 votes),5,1,1,0,4,2,2418,406,False,0.0010443,False,0,1,simulation_modified_case
+7_quorum_3_sur_5_facultatif,C02,openai/gpt-oss-120b; openai/gpt-oss-20b; cohere/north-mini-code:free; qwen/qwen3.8-27b; dots-studio/dots-3-note-preview:free,,590320,no_answer,abstention (2 votes),5,1,1,0,4,2,2376,1244,False,0.001330,False,0,1,simulation_modified_case
+7_quorum_3_sur_5_facultatif,C03,openai/gpt-oss-120b; openai/gpt-oss-20b; cohere/north-mini-code:free; qwen/qwen3.8-27b; dots-studio/dots-3-note-preview:free,936350,936350,correct,consensus (4 votes),5,1,1,0,4,2,2450,432,False,0.00110922,False,0,1,simulation_modified_case
+7_quorum_3_sur_5_facultatif,C04,openai/gpt-oss-120b; openai/gpt-oss-20b; cohere/north-mini-code:free; qwen/qwen3.8-27b; dots-studio/dots-3-note-preview:free,2826250,2826250,correct,consensus (4 votes),5,1,1,0,4,2,2422,376,False,0.00103447,False,0,1,simulation_modified_case
+7_quorum_3_sur_5_facultatif,C05,openai/gpt-oss-120b; openai/gpt-oss-20b; cohere/north-mini-code:free; qwen/qwen3.8-27b; dots-studio/dots-3-note-preview:free,38480,38480,correct,consensus (4 votes),5,1,1,0,4,2,2418,405,False,0.00104394,False,0,1,simulation_modified_case
+7_quorum_3_sur_5_facultatif,C06,openai/gpt-oss-120b; openai/gpt-oss-20b; cohere/north-mini-code:free; qwen/qwen3.8-27b; dots-studio/dots-3-note-preview:free,0,0,correct,consensus (4 votes),5,1,1,0,4,2,2418,405,False,0.00104394,False,0,1,simulation_modified_case
+7_quorum_3_sur_5_facultatif,C07,openai/gpt-oss-120b; openai/gpt-oss-20b; cohere/north-mini-code:free; qwen/qwen3.8-27b; dots-studio/dots-3-note-preview:free,13970,13970,correct,consensus (4 votes),5,1,1,0,4,2,2418,406,False,0.0010443,False,0,1,simulation_modified_case
+7_quorum_3_sur_5_facultatif,C08,openai/gpt-oss-120b; openai/gpt-oss-20b; cohere/north-mini-code:free; qwen/qwen3.8-27b; dots-studio/dots-3-note-preview:free,,605580,no_answer,abstention (2 votes),5,1,1,0,4,2,2376,641,False,0.00123244,False,0,1,simulation_modified_case
+7_quorum_3_sur_5_facultatif,C09,openai/gpt-oss-120b; openai/gpt-oss-20b; cohere/north-mini-code:free; qwen/qwen3.8-27b; dots-studio/dots-3-note-preview:free,,487980,no_answer,abstention (2 votes),5,1,1,0,4,2,2376,1358,False,0.0013798,False,0,1,simulation_modified_case
+7_quorum_3_sur_5_facultatif,C10,openai/gpt-oss-120b; openai/gpt-oss-20b; cohere/north-mini-code:free; qwen/qwen3.8-27b; dots-studio/dots-3-note-preview:free,,558980,no_answer,abstention (2 votes),5,1,1,0,4,2,2344,765,False,0.0014219,False,0,1,simulation_modified_case
+7_quorum_3_sur_5_facultatif,C11,openai/gpt-oss-120b; openai/gpt-oss-20b; cohere/north-mini-code:free; qwen/qwen3.8-27b; dots-studio/dots-3-note-preview:free,,446690,no_answer,abstention (2 votes),5,1,1,0,4,2,2376,917,False,0.00125908,False,0,1,simulation_modified_case
+7_quorum_3_sur_5_facultatif,C12,openai/gpt-oss-120b; openai/gpt-oss-20b; cohere/north-mini-code:free; qwen/qwen3.8-27b; dots-studio/dots-3-note-preview:free,1666490,1666490,correct,consensus (4 votes),5,1,1,0,4,2,2314,258,False,0.00084395,False,0,1,simulation_modified_case
+7_quorum_3_sur_5_facultatif,C13,openai/gpt-oss-120b; openai/gpt-oss-20b; cohere/north-mini-code:free; qwen/qwen3.8-27b; dots-studio/dots-3-note-preview:free,107740,107740,correct,consensus (4 votes),5,1,1,0,4,2,2442,422,False,0.0010942,False,0,1,simulation_modified_case
+7_quorum_3_sur_5_facultatif,C14,openai/gpt-oss-120b; openai/gpt-oss-20b; cohere/north-mini-code:free; qwen/qwen3.8-27b; dots-studio/dots-3-note-preview:free,0,0,correct,consensus (4 votes),5,1,1,0,4,2,2450,474,False,0.00112434,False,0,1,simulation_modified_case
+7_quorum_3_sur_5_facultatif,C15,openai/gpt-oss-120b; openai/gpt-oss-20b; cohere/north-mini-code:free; qwen/qwen3.8-27b; dots-studio/dots-3-note-preview:free,,168680,no_answer,abstention (2 votes),5,1,1,0,4,2,2508,914,False,0.00167766,False,0,1,simulation_modified_case
+7_quorum_3_sur_5_facultatif,C16,openai/gpt-oss-120b; openai/gpt-oss-20b; cohere/north-mini-code:free; qwen/qwen3.8-27b; dots-studio/dots-3-note-preview:free,376740,376740,correct,consensus (3 votes),6,2,1,1,4,2,2396,739,False,0.00142165,False,0,1,simulation_modified_case
+7_quorum_3_sur_5_facultatif,C17,openai/gpt-oss-120b; openai/gpt-oss-20b; cohere/north-mini-code:free; qwen/qwen3.8-27b; dots-studio/dots-3-note-preview:free,,258180,no_answer,abstention (2 votes),6,2,1,1,4,2,2540,1213,False,0.00178174,False,0,1,simulation_modified_case
+7_quorum_3_sur_5_facultatif,C18,openai/gpt-oss-120b; openai/gpt-oss-20b; cohere/north-mini-code:free; qwen/qwen3.8-27b; dots-studio/dots-3-note-preview:free,,62480,no_answer,abstention (2 votes),6,2,1,1,4,2,2480,981,False,0.00158233,False,0,1,simulation_modified_case
+7_quorum_3_sur_5_facultatif,C19,openai/gpt-oss-120b; openai/gpt-oss-20b; cohere/north-mini-code:free; qwen/qwen3.8-27b; dots-studio/dots-3-note-preview:free,1990,1990,correct,consensus (3 votes),6,2,1,1,4,2,2524,1147,False,0.00179278,False,0,1,simulation_modified_case
+7_quorum_3_sur_5_facultatif,C20,openai/gpt-oss-120b; openai/gpt-oss-20b; cohere/north-mini-code:free; qwen/qwen3.8-27b; dots-studio/dots-3-note-preview:free,1106090,1106090,correct,consensus (4 votes),7,3,1,2,4,2,2418,365,False,0.00102954,False,0,1,simulation_modified_case
+8_routage_dashboard_facultatif,C01,dots-studio/dots-3-note-preview:free,792800,792800,correct,dashboard: format / age reference,1,0,0,0,1,0,593,92,False,0,True,0,0,simulation_modified_case
+8_routage_dashboard_facultatif,C02,openai/gpt-oss-120b,,590320,no_answer,F2: 120B unavailable / no level-3 fallback,1,1,1,0,0,0,0,0,True,0,True,0,1,simulation_modified_case
+8_routage_dashboard_facultatif,C03,dots-studio/dots-3-note-preview:free,936350,936350,correct,dashboard: format / age reference,1,0,0,0,1,0,601,108,False,0,True,0,0,simulation_modified_case
+8_routage_dashboard_facultatif,C04,dots-studio/dots-3-note-preview:free,2826250,2826250,correct,dashboard: format / age reference,1,0,0,0,1,0,594,92,False,0,True,0,0,simulation_modified_case
+8_routage_dashboard_facultatif,C05,dots-studio/dots-3-note-preview:free,38480,38480,correct,dashboard: format / age reference,1,0,0,0,1,0,593,92,False,0,True,0,0,simulation_modified_case
+8_routage_dashboard_facultatif,C06,dots-studio/dots-3-note-preview:free,0,0,correct,dashboard: format / age reference,1,0,0,0,1,0,593,92,False,0,True,0,0,simulation_modified_case
+8_routage_dashboard_facultatif,C07,dots-studio/dots-3-note-preview:free,13970,13970,correct,dashboard: format / age reference,1,0,0,0,1,0,593,92,False,0,True,0,0,simulation_modified_case
+8_routage_dashboard_facultatif,C08,openai/gpt-oss-120b,,605580,no_answer,F2: 120B unavailable / no level-3 fallback,1,1,1,0,0,0,0,0,True,0,True,0,1,simulation_modified_case
+8_routage_dashboard_facultatif,C09,openai/gpt-oss-120b,,487980,no_answer,F2: 120B unavailable / no level-3 fallback,1,1,1,0,0,0,0,0,True,0,True,0,1,simulation_modified_case
+8_routage_dashboard_facultatif,C10,openai/gpt-oss-20b,558980,558980,correct,dashboard: format / age reference,1,0,0,0,1,1,626,243,True,0.0001939,False,0,0,simulation_modified_case
+8_routage_dashboard_facultatif,C11,openai/gpt-oss-120b,,446690,no_answer,F2: 120B unavailable / no level-3 fallback,1,1,1,0,0,0,0,0,True,0,True,0,1,simulation_modified_case
+8_routage_dashboard_facultatif,C12,dots-studio/dots-3-note-preview:free,1666490,1666490,correct,dashboard: format / age reference,1,0,0,0,1,0,560,56,False,0,True,0,0,simulation_modified_case
+8_routage_dashboard_facultatif,C13,dots-studio/dots-3-note-preview:free,107740,107740,correct,dashboard: format / age reference,1,0,0,0,1,0,599,105,False,0,True,0,0,simulation_modified_case
+8_routage_dashboard_facultatif,C14,dots-studio/dots-3-note-preview:free,0,0,correct,dashboard: format / age reference,1,0,0,0,1,0,601,108,False,0,True,0,0,simulation_modified_case
+8_routage_dashboard_facultatif,C15,openai/gpt-oss-120b,,168680,no_answer,F2: 120B unavailable / no level-3 fallback,1,1,1,0,0,0,0,0,True,0,True,0,1,simulation_modified_case
+8_routage_dashboard_facultatif,C16,openai/gpt-oss-120b,,376740,no_answer,F2: 120B unavailable / no level-3 fallback,1,1,1,0,0,0,0,0,True,0,True,0,1,simulation_modified_case
+8_routage_dashboard_facultatif,C17,openai/gpt-oss-120b,,258180,no_answer,F2: 120B unavailable / no level-3 fallback,1,1,1,0,0,0,0,0,True,0,True,0,1,simulation_modified_case
+8_routage_dashboard_facultatif,C18,openai/gpt-oss-20b,62480,62480,correct,dashboard: format / age reference,1,0,0,0,1,1,653,307,True,0.00022153,False,0,0,simulation_modified_case
+8_routage_dashboard_facultatif,C19,openai/gpt-oss-120b,,1990,no_answer,F2: 120B unavailable / no level-3 fallback,1,1,1,0,0,0,0,0,True,0,True,0,1,simulation_modified_case
+8_routage_dashboard_facultatif,C20,dots-studio/dots-3-note-preview:free,1106090,1106090,correct,dashboard: format / age reference,1,0,0,0,1,0,593,92,False,0,True,0,0,simulation_modified_case

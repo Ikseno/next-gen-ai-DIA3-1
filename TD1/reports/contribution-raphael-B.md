@@ -12,7 +12,7 @@ Role: operator B, model `groq:openai/gpt-oss-20b`. All figures below come from
 
 ## 2. Step 1 - References
 
-- Wrote references **C05, C09, C17** (see the members table in [`td1.md`](td1.md)). They were cross-checked by Dorian; I checked Marc's references (C06, C10, C18).
+- Wrote references **C05, C09, C17** (see the members table in [`../../reports/td1.md`](../../reports/td1.md)). They were cross-checked by Dorian; I checked Marc's references (C06, C10, C18).
 - Before the batch, the copy of `reference-td1.csv` in my `kit-td1` folder was still the empty kit template (146 bytes, no value), and the skeleton refused to run (`Complete your reference values before calling models`). The group file in the repository had a double extension (`reference-td1.csv.csv` at that time); I copied it into `kit-td1` as `reference-td1.csv` and checked its 20 values before calling the model. No reference value came from a model answer.
 
 ## 3. Step 2 - Batch B (20 cells)
@@ -72,7 +72,7 @@ The three failures are all valid SQL with the wrong birth-date window:
 
 - Pushed `trace/traces-B.csv`, `state/state-B.jsonl` and `explanation/explanations-B.csv` (first version, then a detailed version covering the 20 questions after the instructors asked for more detailed explanations).
 - Wrote [`prompt/ai-assistance/ai-prompts-Raphael-B.md`](../prompt/ai-assistance/ai-prompts-Raphael-B.md) (AI-assistance prompts, verbatim).
-- Reviewed the repository and reported to the group that the first draft of `td1.md` did not match the traces (A 17/20 instead of 20/20, E 10/20 instead of 15/20, 71 instead of 79 correct, 123 attempts and HTTP 403/401 instead of 106 attempts and six 429s, B's 429 missing, broken `../td1/` links, `report/` instead of `reports/`).
+- Reviewed the repository and reported to the group that the first draft of `../../reports/td1.md` did not match the traces (A 17/20 instead of 20/20, E 10/20 instead of 15/20, 71 instead of 79 correct, 123 attempts and HTTP 403/401 instead of 106 attempts and six 429s, B's 429 missing, broken `../td1/` links, `report/` instead of `../../reports/`).
 
 ## 6. AI assistance (declared)
 
