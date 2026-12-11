@@ -1,0 +1,7 @@
+Provider,Model (model_requested),CSV Rows,Sum attempts,HTTP 200 (known_usage),HTTP 429,tokens_prompt,tokens_completion,tokens_reasoning (included),cost_native,Verdicts (C / I / NE / Inv)
+groq,openai/gpt-oss-120b,20,20,20,0,12 814,5 175,3 133,0 at 0.0 / 20 NaN,20 / 0 / 0 / 0
+groq,openai/gpt-oss-20b,21,22,20,1,12 814,5 530,3 488,0 at 0.0 / 21 NaN,17 / 3 / 1 / 0
+groq,qwen/qwen3.8-27b,25,30,20,5,12 598,2 761,NaN,0 at 0.0 / 25 NaN,15 / 5 / 5 / 0
+openrouter,cohere/north-mini-code:free,20,20,20,0,11 194,2 848,0,20 at 0.0 / 0 NaN,12 / 7 / 0 / 1
+openrouter,dots-studio/dots-3-note-preview:free,20,20,20,0,11 858,2 729,0,20 at 0.0 / 0 NaN,15 / 5 / 0 / 0
+Total,5 models,106,112,100,6,61 278,19 043,6 621,40 at 0.0 / 66 NaN,79 / 20 / 6 / 1
