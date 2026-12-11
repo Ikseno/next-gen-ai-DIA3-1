@@ -1,14 +1,14 @@
-# Tableau comparatif et vérification — Yasmine Boukrouh
+# Configuration comparison and verification — Yasmine Boukrouh
 
-## État de cette première version
+## Current status
 
-Les livrables sont `configuration-comparison.csv` et `check_td3.py`. La version actuelle est **provisoire et limitée au lot historique TD1/TD2**. Elle ne constitue pas le tableau final du TD3. Aucun appel aux modèles n'a été effectué et aucun fichier des autres membres n'a été modifié.
+The deliverables are `configuration-comparison.csv` and `check_td3.py`. This version is **provisional and limited to the historical TD1/TD2 batch**. It is not the final TD3 comparison. No model calls were made, and no other team member's inputs were modified.
 
-L'[énoncé final](https://storage.googleapis.com/docs.g.quanticfactory.io/ESILV/next-generation-ai/latest/students/kit-td1/enonce-td3-en.html), pack `2026-12-10-students-6`, exige les données distribuées le 11 décembre : prix actualisés de deux routes, traces d'un modèle supplémentaire, et cas modifié. Il demande notamment le modèle du jour seul et le quorum 120B/20B/modèle du jour, en plus du quorum TD2 et du routage. Le 3-sur-5 historique est facultatif. Ces données ne figurent pas encore dans les entrées disponibles : les six lignes actuelles correspondent aux cinq configurations de la répartition initiale, avec deux usages du routage.
+The [final assignment](https://storage.googleapis.com/docs.g.quanticfactory.io/ESILV/next-generation-ai/latest/students/kit-td1/enonce-td3-en.html), pack `2026-12-10-students-6`, requires the data distributed on 11 December: updated prices for two routes, traces for an additional model, and a modified case. Required configurations include the day model alone and the 120B/20B/day-model quorum, alongside the TD2 quorum and routing rule. The historical 3-of-5 quorum is optional. These session-day inputs are not yet integrated: the six current rows cover the five configurations in the initial work allocation, with two routing uses.
 
-Le tableau reprend les colonnes du [modèle officiel](https://storage.googleapis.com/docs.g.quanticfactory.io/ESILV/next-generation-ai/latest/students/templates/configuration-comparison-en.csv), puis ajoute retries, contrôles déterministes, couvertures et statut. Les tarifs du 5 octobre ne sont pas utilisés à la place des tarifs du jour.
+The table follows the [official template](https://storage.googleapis.com/docs.g.quanticfactory.io/ESILV/next-generation-ai/latest/students/templates/configuration-comparison-en.csv), adding retries, deterministic checks, coverage and integration status. The historical prices are explicitly labelled and must not be presented as the session-day prices.
 
-## Commandes depuis la racine du dépôt
+## Commands from the repository root
 
 ```powershell
 python TD3/check_td3.py --write
@@ -16,61 +16,61 @@ python TD3/check_td3.py
 python -m unittest discover -s TD3 -p test_check_td3.py
 ```
 
-La première commande régénère uniquement le tableau de Yasmine. La deuxième recalcule et compare sans écrire : une divergence ou une entrée incohérente entraîne un code de sortie 1. `--require-complete` renvoie actuellement 2 : ce travail historique ne certifie pas les données officielles du TD3. Une réussite normale valide la cohérence du brouillon, pas sa complétude pour le rendu.
+The first command regenerates only Yasmine's comparison table. The second recomputes and compares without writing: a mismatch or inconsistent input produces exit code 1. `--require-complete` currently returns 2 because the historical analysis does not satisfy the official session-day requirements. A normal successful check validates the draft's consistency, not submission completeness.
 
-## Règles vérifiées
+## Verification rules
 
-- Les 106 lignes TD1 sont des tentatives HTTP, pas 106 questions. L'identifiant de jointure est `(provider, model_requested, case_id, attempts)`. Un doublon est rejeté.
-- Le dernier essai détermine la réponse, mais tous les essais sélectionnés comptent dans appels, tokens et coûts. L'audit distingue 100 cellules finales et 6 retries.
-- Les détails de Mohamed sont rapprochés des références indépendantes. Les votes sont recomptés sans utiliser la référence pour choisir une valeur. Une abstention ne contient aucune valeur livrée.
-- Les totaux des détails doivent rejoindre les synthèses : questions, appels, retries, bonnes réponses, erreurs, abstentions et contrôles déterministes. Les configurations sont des alternatives : ne pas additionner leurs consommations.
-- `tokens_completion` inclut les reasoning tokens sur les routes Groq utilisées : `tokens_reasoning` n'est jamais ajouté une deuxième fois.
-- Les colonnes de tokens sont des sommes de compteurs connus. La couverture et les compteurs manquants restent visibles : un compteur vide n'est pas une mesure de zéro.
-- Un refus HTTP 401/403/404/429 sans compteurs est compté comme tentative et coût nul, avec son statut comme preuve. Une erreur réseau sans statut et sans compteurs reste N/A.
-- Un total API n'existe que si toutes ses tentatives sont chiffrables. Sinon le total et le coût par question sont N/A et le sous-total connu est explicitement séparé. La couverture API est `costed_attempts / known_usage_attempts`.
-- La dépense réelle utilise `cost_native` ou une preuve datée du plan gratuit. Aucun zéro n'est inventé à partir d'un coût natif absent. L'équivalent API n'est jamais additionné à la dépense réelle.
-- `elapsed_seconds` est la somme des latences des tentatives, pas une mesure de durée murale pour des appels parallèles. Le coût du SQL déterministe, du temps humain et d'une infrastructure n'est pas mesuré ici.
-- `nature=real` décrit la nature des traces sources. La table est une reconstruction hors ligne de ces anciennes consommations, pas des dépenses du 11 décembre.
+- The 106 TD1 rows represent HTTP attempts, not 106 questions. The join key is `(provider, model_requested, case_id, attempts)`. Duplicate keys are rejected.
+- The final attempt determines the answer, while every selected attempt contributes to calls, tokens and costs. The audit distinguishes 100 final cells and 6 retries.
+- Mohamed's detailed results are checked against independent references. Votes are recounted without using the reference to select an answer. Abstentions cannot deliver a value.
+- Detailed rows must reconcile with the summaries: questions, calls, retries, correct answers, errors, abstentions and deterministic checks. Configurations are alternatives: their consumption must not be added together.
+- `tokens_completion` includes reasoning tokens on the Groq routes used here. `tokens_reasoning` is never added a second time.
+- Token columns sum known counters. Coverage and missing counters remain visible: a missing counter is not a measured zero.
+- An HTTP 401/403/404/429 refusal without token counters counts as an attempt with zero cost, supported by its status. A network error without a status or counters remains N/A.
+- An API-equivalent total is available only when every included attempt can be costed. Otherwise the total and per-question cost are N/A, with a separately labelled known subtotal. API coverage is `costed_attempts / known_usage_attempts`.
+- Actual spend uses `cost_native` or dated evidence of the free plan. A missing native cost is not replaced with an unsupported zero. API equivalents and actual spend are never added together.
+- `elapsed_seconds` sums attempt latencies; it is not parallel wall-clock time. Deterministic SQL, human review and infrastructure costs are not measured here.
+- `nature=real` describes the source traces. The table reconstructs historical consumption offline; it does not represent spending on 11 December.
 
-## Entrées des autres membres
+## Team inputs
 
-**Disponibles et intégrés :** les deux CSV de Mohamed (`configuration-outcomes.csv`, `configuration-outcomes-by-question.csv`), `token-audit.csv` de Maya, `cost-per-call.csv` et `cost-method.md` de Marc, les traces et références TD1, les décisions et la politique TD2. Entrées récupérées au commit `b4c0c66`. Contrôle complémentaire des résultats de Mohamed : `python TD3/configuration_outcomes.py`.
+**Available and integrated:** Mohamed's `configuration-outcomes.csv` and `configuration-outcomes-by-question.csv`, Maya's `token-audit.csv`, Marc's `cost-per-call.csv` and `cost-method.md`, the TD1 traces and references, and the TD2 decisions and routing policy. Inputs were retrieved at commit `b4c0c66`. Additional verification of Mohamed's outputs: `python TD3/configuration_outcomes.py`.
 
-**Encore absents :** les données officielles du jour (nouveau modèle, nouveaux prix et cas modifié). Les équivalents API désormais chiffrés utilisent exclusivement les tarifs historiques du kit du **5 octobre 2026**, conformément à la colonne principale de Marc. Sa colonne de scénario du 1er décembre est explicitement non vérifiée et n'est pas utilisée dans le tableau principal.
+**Still missing from this integration:** the official session-day model, prices and modified case. The costed API equivalents currently use only the historical kit prices of **5 October 2026**, matching Marc's main column. His 1 December scenario is explicitly unverified and is excluded from the main comparison.
 
-Les formats publiés par Maya et Marc sont lus par des adaptateurs, sans modifier leurs fichiers. Les incohérences déclenchent une erreur explicite. L'interface canonique initiale ci-dessous reste également acceptée pour une future version des fichiers.
+Adapters read Maya's and Marc's published formats without changing their files. Inconsistent data causes an explicit error. The initial canonical interfaces below are also supported for future file versions.
 
-### Audit de Maya : une ligne par modèle
+### Maya's audit: one row per model
 
-Le format publié utilise `Provider`, `Model (model_requested)`, `CSV Rows`, `Sum attempts`, `HTTP 200 (known_usage)`, `HTTP 429`, `tokens_prompt`, `tokens_completion`, avec une ligne Total et des espaces dans les nombres. Le script rapproche les cinq modèles et le total : **106 tentatives HTTP**, **100 réponses avec compteurs**, **6 refus HTTP 429**, **61 278 tokens d'entrée**, **19 043 tokens de sortie**. `Sum attempts = 112` additionne les indices 1 et 2 : ce n'est pas un nombre d'appels. Les reasoning tokens connus totalisent 6 621 mais ne s'ajoutent pas aux 19 043 tokens de sortie ; leur absence pour Qwen reste une absence de mesure.
+The published format uses `Provider`, `Model (model_requested)`, `CSV Rows`, `Sum attempts`, `HTTP 200 (known_usage)`, `HTTP 429`, `tokens_prompt` and `tokens_completion`, with a Total row and spaces in numbers. The script reconciles all five models and the grand totals: **106 HTTP attempts**, **100 responses with counters**, **6 HTTP 429 refusals**, **61,278 input tokens**, and **19,043 output tokens**. `Sum attempts = 112` adds the attempt indices 1 and 2; it is not a call count. Known reasoning tokens total 6,621 but are not added to the 19,043 output tokens. Missing Qwen reasoning counters remain missing measurements.
 
-Colonnes nécessaires : `model_requested,attempts,input_tokens,output_tokens`. `attempts` inclut les retries ; les tokens sont les sommes connues de tous les essais. Les cinq lignes doivent correspondre aux cinq modèles TD1. Des colonnes supplémentaires peuvent détailler manquants et reasoning. Le script compare ces trois totaux avec les traces.
+Canonical columns: `model_requested,attempts,input_tokens,output_tokens`. Here `attempts` means the number of HTTP attempts, including retries, and token columns contain known totals across all attempts. The five rows must match the five TD1 models. Additional columns may describe missing values and reasoning. The script compares the totals against the raw traces.
 
-### Coûts de Marc : une ligne par tentative
+### Marc's costs: one row per attempt
 
-Le format publié contient `api_equiv_usd_kit_prices_2026-10-05`, `api_equiv_status`, `real_spend_usd` et `real_spend_basis`. L'adaptateur reprend les prix exacts du tableau de `cost-method.md` (120B 0.15/0.60, 20B 0.075/0.30, Qwen 0.80/4.00 USD HT/M tokens), date et source du kit comprises. Les **106 lignes** sont rapprochées des traces par clé, statut HTTP, date, verdict et tokens.
+The published format contains `api_equiv_usd_kit_prices_2026-10-05`, `api_equiv_status`, `real_spend_usd` and `real_spend_basis`. The adapter uses the exact prices documented in `cost-method.md`: 120B 0.15/0.60, 20B 0.075/0.30, and Qwen 0.80/4.00 USD excluding tax per million tokens, with the kit's date and source. All **106 rows** are checked against the traces by key, HTTP status, timestamp, verdict and token counters.
 
-Marc arrondit chaque montant à **7 décimales**. Le contrôle reproduit cet arrondi pour comparer chaque ligne, puis agrège les montants recalculés **sans arrondi intermédiaire**. Exemple : le 20B totalise exactement 0.00262005 USD avant arrondi, contre 0.0026200 pour la somme de ses lignes arrondies. Les petits écarts de dernière décimale ne sont donc pas des appels oubliés.
+Marc rounds each amount to **7 decimal places**. Verification reproduces that rounding for the per-call comparison, then sums recalculated amounts **without intermediate rounding**. For example, 20B totals exactly 0.00262005 USD before rounding, compared with 0.0026200 when summing its rounded rows. Small last-decimal differences do not indicate missing calls.
 
-Les dépenses réelles Groq restent N/A faute de preuve datée du plan, comme chez Marc. Pour les six refus, le script utilise le coût nul attesté par HTTP 429. Les coûts natifs OpenRouter valent bien zéro, mais cela ne fournit aucun tarif API équivalent pour ces modèles.
+Actual Groq spend remains N/A without dated plan evidence, consistent with Marc's method. For the six refusals, the script uses the zero cost evidenced by HTTP 429. OpenRouter native costs are zero, but this does not establish an API-equivalent paid price for those exact models.
 
-Colonnes nécessaires :
+Canonical columns:
 
 ```text
 provider,model_requested,case_id,attempts,input_price_usd_per_million,output_price_usd_per_million,api_equivalent_usd_ex_tax,actual_spend_usd_ex_tax,actual_spend_evidence,price_date,price_source
 ```
 
-Les clés correspondent exactement aux traces. `attempts` est l'indice de l'essai, pas le total du modèle. Chaque prix est en USD HT par million de tokens pour le modèle exact ; les prix, date et source sont nécessaires pour chiffrer un essai. Les montants utilisent le point décimal ; les valeurs absentes sont vides ou N/A. La preuve de dépense doit identifier le plan/route et son justificatif daté. Le script recalcule chaque coût avec `Decimal` et vérifie le montant fourni (tolérance absolue 10^-12 USD, donc conserver la précision). Les essais non chiffrables restent N/A. Ne pas recopier le tarif d'un modèle au nom similaire.
+Keys must match the traces exactly. `attempts` identifies the individual attempt; it is not the model's total call count. Prices are in USD excluding tax per million tokens for the exact model. A usable price needs its date and source. Amounts use a decimal point; unavailable values are blank or N/A. Actual-spend evidence must identify the plan/route and its dated proof. The script recalculates costs with `Decimal` and checks supplied amounts, using an absolute tolerance of 10^-12 USD for the canonical format. Uncostable attempts remain N/A. Do not borrow the price of a similarly named model.
 
-## Suite à intégrer
+## Remaining integration
 
-1. **Fait :** fichiers Maya/Marc intégrés et rapprochés. Deux configurations ont un équivalent historique complet : modèle adapté par famille **0.003333600 USD pour 20 questions** et 120B seul **0.00502710 USD pour 20 questions**. Les autres restent N/A avec sous-total connu et couverture, car North/Dots n'ont pas de route payante exacte documentée.
-2. Ajouter les traces du modèle du jour et les deux nouvelles configurations exigées ; adapter les choix de modèles aux tarifs du jour au lieu du classement historique.
-3. Produire le tableau du cas modifié avec les hypothèses reçues. Le script actuel ne prétend pas simuler un cas qui n'a pas été fourni.
-4. Transmettre à Alexandre les résultats vérifiés et les limites pour le rapport ; à Dorian et Raphaël les valeurs sourcées pour les slides et la décision. Les seuils de bascule et l'incertitude demandés par l'énoncé restent à répartir dans le groupe.
+1. **Completed:** Maya's and Marc's files are integrated and reconciled. Two configurations have complete historical equivalents: the model selected per family costs **0.003333600 USD for 20 questions**, and 120B alone costs **0.00502710 USD for 20 questions**. The others remain N/A, with known subtotals and coverage, because no exact paid route is documented for North/Dots.
+2. Add the day-model traces and the two additional required configurations. Update model selection using the session-day prices rather than the historical ranking.
+3. Build the modified-case table from the supplied assumptions. The current script does not claim to simulate a case that has not been provided.
+4. Provide verified figures and limitations to Alexandre for the report, and to Dorian and Raphaël for the slides and recommendation. The assignment's tipping-point and uncertainty analyses still need to be allocated within the group.
 
-Préparation du script et de cette note avec assistance Codex. Les chiffres proviennent des traces et de calculs reproductibles ; aucune validation humaine d'un autre membre n'est présumée.
+The script and this note were prepared with Codex assistance. Figures come from the traces and reproducible calculations; no other member's human validation is assumed.
 
-## Écarts à reporter pour la décision et les slides
+## Discrepancies to address in the recommendation and slides
 
-La version actuelle de `decision.md` affirme une dépense réelle de zéro pour toutes les configurations, alors que Marc ne dispose pas de preuve du plan Groq : les totaux réels restent donc **N/A**. Elle affiche aussi des sous-totaux API incomplets divisés par 20 dans la colonne du coût de configuration : ces valeurs ne sont pas un coût total par question. Ne pas les utiliser comme tels pour une recommandation ou une projection. Cette note signale les écarts sans modifier le livrable de Raphaël ni les slides de Dorian.
+The current `decision.md` states that actual spend is zero for every configuration, while Marc lacks evidence of the Groq plan. Actual configuration totals therefore remain **N/A**. It also displays incomplete API subtotals divided by 20 in the configuration-cost column. Those values are not complete costs per question and must not be used as complete totals in a recommendation or projection. This note flags the discrepancies without changing Raphaël's deliverable or Dorian's slides.
