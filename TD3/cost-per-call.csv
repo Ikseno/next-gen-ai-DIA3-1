@@ -1,4 +1,4 @@
-cell_id,case_id,provider,model_requested,date_utc,http_status,attempts,verdict,tokens_prompt,tokens_completion,tokens_reasoning_info_only,api_equiv_usd_kit_prices_2026-10-05,api_equiv_status,api_equiv_usd_scenario_prices_2026-12-01_unverified,real_spend_usd,real_spend_basis
+cell_id,case_id,provider,model_requested,date_utc,http_status,attempts,verdict,tokens_prompt,tokens_completion,tokens_reasoning_info_only,api_equiv_usd_kit_prices_2026-10-05,api_equiv_status,api_equiv_usd_day_prices_2026-12-02,real_spend_usd,real_spend_basis
 groq:openai/gpt-oss-120b:C01,C01,groq,openai/gpt-oss-120b,2026-10-21 12:46:20,200,1,correct,638,102,20,0.0001569,complete,0.0002830,N/A,Groq plan used not evidenced (no dated plan proof in repo)
 groq:openai/gpt-oss-120b:C02,C02,groq,openai/gpt-oss-120b,2026-10-21 12:48:00,200,1,correct,632,420,317,0.0003468,complete,0.0005068,N/A,Groq plan used not evidenced (no dated plan proof in repo)
 groq:openai/gpt-oss-120b:C03,C03,groq,openai/gpt-oss-120b,2026-10-21 12:48:09,200,1,correct,646,168,72,0.0001977,complete,0.0003325,N/A,Groq plan used not evidenced (no dated plan proof in repo)

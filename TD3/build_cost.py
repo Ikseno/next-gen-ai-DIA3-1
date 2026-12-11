@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """TD3 - Marc: API-equivalent cost per trace row. Reads traces-td1.csv, writes cost-per-call.csv and prints a summary.
-Usage: python3 build_cost.py TD1/results/traces-td1.csv TD3/cost-per-call.csv"""
+Usage (from the repository root): python3 TD3/build_cost.py TD1/results/traces-td1.csv TD3/cost-per-call.csv"""
 import csv, sys
 from decimal import Decimal as D
 src, dst = sys.argv[1], sys.argv[2]
@@ -8,7 +8,7 @@ src, dst = sys.argv[1], sys.argv[2]
 # Set A: kit methode-cout-en (Groq Developer, checked 5 Oct 2026, source console.groq.com/docs/models)
 A = {"openai/gpt-oss-120b": (D("0.15"), D("0.60")), "openai/gpt-oss-20b": (D("0.075"), D("0.30")),
      "qwen/qwen3.8-27b": (D("0.80"), D("4.00"))}
-# Set B: scenario, third-party tracker (pricingsaas.com, change detected 1 Dec 2026) - NOT verified on Groq page
+# Set B: prices of the day, TD3/day-prices.csv (Groq Developer, dated 2026-12-02, distributed with the session)
 B = {"openai/gpt-oss-120b": (D("0.33"), D("0.71")), "openai/gpt-oss-20b": (D("0.17"), D("0.36")),
      "qwen/qwen3.8-27b": (D("0.80"), D("4.00"))}
 def cost(p, i, o): return (D(i) * p[0] + D(o) * p[1]) / D(1000000)
@@ -37,7 +37,7 @@ for r in rows:
         "date_utc": r["date_utc"], "http_status": st, "attempts": r["attempts"], "verdict": r["verdict"],
         "tokens_prompt": tp, "tokens_completion": tc, "tokens_reasoning_info_only": r["tokens_reasoning"].strip(),
         "api_equiv_usd_kit_prices_2026-10-05": f(a), "api_equiv_status": status,
-        "api_equiv_usd_scenario_prices_2026-12-01_unverified": f(b),
+        "api_equiv_usd_day_prices_2026-12-02": f(b),
         "real_spend_usd": real, "real_spend_basis": basis})
 w = csv.DictWriter(open(dst, "w", newline="", encoding="utf-8"), fieldnames=list(out[0]))
 w.writeheader(); w.writerows(out)
@@ -51,8 +51,8 @@ for o in out:
     if o["http_status"] == "429": s["ref"] += 1
     if o["api_equiv_status"].startswith("N/A"): s["na"] += 1
     else:
-        s["known"] += 1; s["a"] += D(o["api_equiv_usd_kit_prices_2026-10-05"]); s["b"] += D(o["api_equiv_usd_scenario_prices_2026-12-01_unverified"])
-print("model | calls | 429 | known/total | in | out | A(5 Oct) | B(1 Dec)")
+        s["known"] += 1; s["a"] += D(o["api_equiv_usd_kit_prices_2026-10-05"]); s["b"] += D(o["api_equiv_usd_day_prices_2026-12-02"])
+print("model | calls | 429 | known/total | in | out | A(5 Oct kit) | B(2 Dec day)")
 tot = [0] * 4
 for m, s in S.items():
     print(m, s["calls"], s["ref"], f'{s["known"]}/{s["calls"]}', s["pin"], s["pout"], format(s["a"], "f"), format(s["b"], "f"))
