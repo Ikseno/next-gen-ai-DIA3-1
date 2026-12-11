@@ -300,7 +300,7 @@ def main():
         elif not path.exists() or path.read_text(encoding='utf-8-sig') != content:
             raise ValueError('Comparison missing or stale; use --write after reviewing input changes')
         print(f'PASS: {len(output)} legacy scenario rows; counts, retries, outcomes and tokens reconciled.')
-        print('PENDING: official session-day model/prices and modified case; historical totals are not the final TD3 hand-in.')
+        print('NOTE: historical table only (kit prices 2026-10-05). The table of the day and the modified case are rebuilt by: python3 TD3/build_td3_replay.py')
         if args.require_complete:
             print('INCOMPLETE: this check does not certify the official TD3 hand-in.', file=sys.stderr)
             return 2

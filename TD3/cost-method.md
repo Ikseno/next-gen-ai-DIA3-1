@@ -16,6 +16,8 @@ All amounts exclude tax, in USD per million tokens. Real spend and API-equivalen
 
 **Scenario column (not the main figure).** A third-party price tracker (pricingsaas.com, Groq diff of week 50) reports a Groq increase detected on 2026-12-01: gpt-oss-120b 0.33 / 0.71, gpt-oss-20b 0.17 / 0.36; qwen3.8-27b unchanged. I could not check Groq's own page from here, so these prices are kept in a separate column named `..._scenario_prices_2026-12-01_unverified`. If the prices published for the session differ, change the two dictionaries at the top of `build_cost.py` and rerun.
 
+**Update, 11 December 2026.** The official price file of the session, [`day-prices.csv`](day-prices.csv) (price date 2026-12-02, source https://console.groq.com/docs/models), gives the same values: gpt-oss-120b 0.33 / 0.71, gpt-oss-20b 0.17 / 0.36, qwen3.8-27b unchanged. These are the prices of the day used in [`configuration-comparison-jour.csv`](configuration-comparison-jour.csv); the column name of `cost-per-call.csv` is kept for traceability.
+
 The runs happened on 2026-10-21, close to the 5 October prices of the kit, so those stay the reference column.
 
 ## 2. Formula and token rules

@@ -1,111 +1,78 @@
-# TD 3 - Use case and recommendation
+# TD3 — Cas d’usage et décision (données du jour)
 
-Author: Raphael Delavictoire (DIA3). Nature: **replay** of the TD 1 traces, no model called in TD 3.
+**Groupe : DIA3-1.** Révision de la note de Raphaël à partir des traces de notre groupe, des prix officiels distribués le 11/12 et du cas modifié. **Version validée par Mohamed Diawara le 11/12/2026** ; elle remplace la note initiale de Raphaël aux prix du kit, conservée dans [`decision-historique-prix-kit.md`](decision-historique-prix-kit.md). Aucun appel LLM nouveau n’a été effectué.
 
-Inputs:
-- Outcomes: [`configuration-outcomes.csv`](configuration-outcomes.csv) and [`configuration-outcomes-by-question.csv`](configuration-outcomes-by-question.csv) (Mohamed).
-- Tokens: [`token-audit.csv`](token-audit.csv) (Maya) and [`../TD1/results/traces-td1.csv`](../TD1/results/traces-td1.csv).
-- Routing rule: [`../TD2/pair-C/routing-rule-C.md`](../TD2/pair-C/routing-rule-C.md) (policy `pairC-v2.2`).
-- Prices: Groq Developer, read 5 October 2026 (USD per million tokens, input / output): gpt-oss-20b 0.075 / 0.30, gpt-oss-120b 0.15 / 0.60, qwen3.8-27b 0.80 / 4.00. North-mini-code and Dots have no documented paid route of the same model: **N/A**.
+## Cas d'usage et hypothèses
 
-> To check against Marc's `cost-per-call.csv` once it is pushed. The call costs below are API-equivalent costs recomputed from the traces with the prices above.
+**Affichage à un client du chiffre d’affaires d’un groupe de clients dans un portail.** Une mauvaise valeur peut provoquer une réclamation et une perte de confiance ; une abstention diffère l’affichage en attendant une vérification.
 
-## 1. Use case
+- **Erreur livrée : 200 USD** (hypothèse de décision, non mesurée).
+- **Abstention / réponse différée : 2 USD** (hypothèse).
+- Vingt questions d’évaluation uniquement : les taux observés ne sont pas des taux d’erreur garantis sur un nouvel échantillon.
 
-**A revenue figure shown to a customer**, for example "revenue of customers aged 25 on 2026-12-01" in a client portal.
+## Comparaison initiale — les six configurations obligatoires, données du jour
 
-The answer is one integer (euro cents, excluding VAT): correct answers are identical, so votes and exact checks are possible.
+| Ligne | Configuration | Appels HTTP | Correctes | Fausses | Sans réponse | Coût API total, 20 questions | Sous-total API connu | Pénalité erreur + abstention / question |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 1 | GPT-OSS 20B seul | 21 | 17 | 3 | 0 | **0,004169180 USD** | — | **30,00 USD** |
+| 2 | GPT-OSS 120B seul | 20 | 20 | 0 | 0 | **0,007902870 USD** | — | 0 USD |
+| 3 | Ling 3.0 Flash Sante (modèle du jour) | 20 | 18 | 2 | 0 | **N/A** | 0 USD (aucun tarif exact) | **20,00 USD** |
+| 4 | Quorum TD2 : 120B + North + Qwen | 65 | 16 | 1 | 3 | **N/A** | 0,029025270 USD | **10,30 USD** |
+| 5 | Quorum du jour : 120B + 20B + Ling | 61 | 20 | 0 | 0 | **N/A** | 0,012072050 USD | 0 USD |
+| 6 | Routage client `pairC-v2.2` | 41 | 20 | 0 | 0 | **N/A** | 0,013404880 USD | 0 USD |
 
-## 2. Consequences of a wrong answer
+**N/A n’est jamais égal à 0 USD.** Un sous-total ne représente pas le coût complet de la configuration : North et Ling n’ont pas de prix payant documenté pour leur modèle exact, et les totaux de leurs configurations ne peuvent donc pas être chiffrés. Les coûts ci-dessus sont des **équivalents API**, séparés des dépenses réelles : seuls les refus avant réponse et les appels OpenRouter `:free` fournissent une preuve de coût réel nul ; pour les appels Groq acceptés, la preuve de forfait / dépense réelle manque (N/A). Les 20 réponses de Ling proviennent de traces **rejouées** fournies dans le kit, datées du 25/09/2026, et non de nouveaux appels effectués le 11/12.
 
-- A wrong figure looks exactly like a right one. The customer compares it with their own tool, sees the gap and loses trust in every other figure.
-- Complaint, manual correction by an analyst, possible commercial loss.
-- Not delivering (abstention) is cheap: the portal shows "figure being verified" and an analyst answers.
+La formule utilisée est `(tokens_entrée × prix_entrée + tokens_sortie × prix_sortie) / 1 000 000`, avec les prix Groq du **2 décembre 2026** : 120B **0,33 / 0,71**, 20B **0,17 / 0,36**, Qwen **0,80 / 4,00 USD / million de tokens** (entrée/sortie). Les refus HTTP 429 relancés comptent comme tentatives sans tokens, au coût nul pour ces tentatives refusées. Les tokens de raisonnement inclus dans les tokens de sortie ne sont pas comptés deux fois.
 
-| Event | Cost used (Lecture 3 values) |
-|---|---|
-| Wrong figure delivered (E) | 200 USD |
-| Abstention | 2 USD |
+## Recommandation initiale (avant le cas modifié)
 
-## 3. Results of our configurations (20 questions, C01 to C20)
+Nous privilégions **le routage client `pairC-v2.2`** pour ce cas d’usage :
 
-Real spend is **0 USD** for every line (Groq free tier and OpenRouter `:free` models). The API-equivalent cost is kept in a separate column and never added to it.
+- **Période et produits** : un quorum **2 sur 3** composé de trois familles différentes parmi Dots, North, Qwen et 20B.
+- **Questions avec âge** : modèle approprié (120B pour âge à date fixe, 20B pour âge au moment de la commande), **puis vérification SQL déterministe indépendante**, avant livraison au client.
+- En l’absence de vérification ou de résultat acceptable : **abstention et transfert à une vérification externe**.
+- **Audit périodique par échantillonnage** des chiffres délivrés pour détecter les dérives, en plus des vérifications transactionnelles.
 
-| Configuration | Model calls (retries) | Costed calls / answered calls | Right / Wrong / Abstention | API-equivalent cost per question (USD) |
-|---|---:|---:|---:|---:|
-| 1. Cheapest model correct on the family (20b, 120b on age) | 21 (1) | 20 / 20 | 20 / 0 / 0 | 0.000167 |
-| 2. Best single model: gpt-oss-120b | 20 (0) | 20 / 20 | 20 / 0 / 0 | 0.000251 |
-| 3. Quorum 2-of-3 (120b, north, qwen) | 65 (5) | 40 / 60 | 16 / **1** / 3 | 0.001308 (incomplete, north N/A) |
-| 4. Quorum 3-of-5 (five models) | 106 (6) | 60 / 100 | 17 / 0 / 3 | 0.001439 (incomplete, north and dots N/A) |
-| 5a. Routing rule, use = dashboard | 20 (0) | 10 / 20 | 20 / 0 / 0 | 0.000154 (incomplete, dots N/A) |
-| **5b. Routing rule, use = customer** | 41 (1) | 20 / 40 | **20 / 0 / 0** | 0.000597 (incomplete, north and dots N/A) |
+Sur l’échantillon historique, ce routage a répondu correctement aux 20 questions. Mais sa règle a été construite après observation de ces mêmes résultats : **20/20 n’est pas une garantie** de fiabilité future. La supériorité économique exacte du routage ne peut pas être démontrée tant que son coût API reste N/A et que les contrôles SQL / humains ne sont pas chiffrés.
 
-Counting rules: every HTTP attempt counts (retries and quorum members included), an HTTP 429 refused before any answer costs 0, we divide by the 20 questions asked, reasoning tokens are already included in `tokens_completion` (not added twice).
+Le modèle du jour et son quorum donnent aussi de bons résultats lors du rejeu, mais le fichier officiel des prix du jour indique qu'**aucun endpoint n’expose actuellement ce modèle exact**. On peut les comparer comme expériences, **pas les présenter comme configurations immédiatement déployables**.
 
-## 4. Total cost per question
+## Cas modifié : retrait du 120B (HTTP 404)
 
-```
-total = API-equivalent call cost per question
-      + (wrong / 20) x 200 USD
-      + (abstentions / 20) x 2 USD
-```
+Le fait modifié officiellement est le **retrait de `openai/gpt-oss-120b`**. Chaque tentative vers lui devient HTTP 404, sans réponse, sans tokens ni coût d’API. Il reste cependant dans les panels des quorums et ne vote plus.
 
-| Configuration | Calls | Errors | Abstentions | **Total (USD)** |
-|---|---:|---:|---:|---:|
-| 1. Cheapest per family | 0.000167 | 0 | 0 | **0.0002** |
-| 2. gpt-oss-120b alone | 0.000251 | 0 | 0 | **0.0003** |
-| 3. Quorum 2-of-3 | 0.001308 + N/A | 10.00 | 0.30 | **10.30** |
-| 4. Quorum 3-of-5 | 0.001439 + N/A | 0 | 0.30 | **0.30** |
-| 5b. Routing rule, customer | 0.000597 + N/A | 0 | 0 | **0.0006** |
+| Configuration | Bonnes réponses | Erreurs livrées | Sans réponse | HTTP 404 | Pénalité métier / question |
+|---|---:|---:|---:|---:|---:|
+| 20B seul | 17 | 3 | 0 | 0 | **30,00 USD** |
+| 120B seul | 0 | 0 | 20 | 20 | **2,00 USD** |
+| Ling seul (rejeu) | 18 | 2 | 0 | 0 | **20,00 USD** |
+| Quorum TD2 | 11 | **1** | 8 | 20 | **10,80 USD** |
+| Quorum du jour | 15 | 0 | 5 | 20 | **0,50 USD** |
+| Routage client | 12 | 0 | **8** | 8 | **0,80 USD** |
 
-The call cost is negligible: **the decision is driven by errors and abstentions**, not by the price of tokens.
+Les coûts API de Ling, du quorum TD2, du quorum du jour et du routage restent **N/A** ; ne pas présenter leurs sous-totaux connus comme des coûts totaux. La ligne 120B seule reste à 20 tentatives, mais celles-ci sont toutes refusées et coûtent 0 en appels ; le **coût économique des abstentions** est, lui, supposé égal à 2 USD par demande.
 
-## 5. Decision
+### Nouvelle décision proposée
 
-**Recommended configuration: routing rule `pairC-v2.2`, use = customer (line 5b).**
+**Conserver la politique de routage client avec blocage / vérification déterministe en cas d'indisponibilité du 120B.** Pour les huit questions de type âge à date fixe, notre règle TD2 ne dispose d’aucun autre modèle du niveau requis : elle **s’abstient** et indique un **transfert vers un modèle SQL de référence validé ou un opérateur** (hors simulateur). Le contrôle est une requête SQL déterministe indépendante ; l’absence de ce contrôle interdit de livrer un chiffre.
 
-- **F1 (period) and F3 (product list):** 2-of-3 quorum among dots, north, qwen, gpt-oss-20b. These are four different makers, so any three models are three distinct families.
-- **F2 / F2b (age questions, and any combination containing an age condition):** the model value is accepted only if it equals the **deterministic reference query** (age window `date(ref,'-26 years') < birth_date <= date(ref,'-25 years')`, or age at `order_date` for F2b). If it differs, the figure is not delivered (abstention).
+La politique du quorum du jour produit 15 réponses correctes et 5 abstentions, mais elle **n’est pas exploitable telle quelle** : Ling ne dispose pas d’un endpoint disponible selon les données du jour et 120B est retiré. On ne peut donc pas la recommander comme solution déployable au seul motif qu’elle affiche une pénalité théorique de 0,50 USD par question.
 
-Why not the other configurations:
-- **Quorum 2-of-3 (line 3):** it delivered a wrong figure on C09 (north and qwen both returned 0, reference 487 980). That single error costs 200 USD, 50 times our whole call budget. It also abstains 3 times.
-- **Quorum 3-of-5 (line 4):** no error, but 3 abstentions (C08, C09, C10) and the most expensive configuration (106 calls). On age questions the models share the same wrong values (C08: 25 920, C10: 119 410), so adding voters does not add information.
-- **gpt-oss-120b alone or cheapest per family (lines 1 and 2):** 20/20 and cheaper, but **no check at all**: a wrong value would go straight to the customer. These lines were also chosen after seeing the same 20 answers (in-sample).
+Avec notre routage, la pénalité métier **observée sur les vingt questions** augmente de **0 à 0,80 USD par question** dans le cas modifié, principalement à cause des huit abstentions de type âge à date fixe. Ce **n’est pas** la variation démontrée du coût total par question : celle-ci reste **N/A**, car les coûts d’API complets et les transferts SQL/humains ne sont pas mesurés. Pour la décision réelle, le coût de ce transfert doit être évalué.
 
-## 6. Tipping point
+## Risque de faux consensus et limites
 
-Line 2 (120b alone) vs line 5b (routing, customer): both had 0 error on the 20 questions, so what moves is the **true error rate p** of 120b on new questions. The check of 5b catches the errors that 120b alone would deliver:
+- **C09**, vrai montant **487 980 centimes** : North et Qwen renvoient tous deux **0** malgré des erreurs SQL différentes. Le quorum TD2 fournit donc une réponse **fausse**, avant comme après le retrait du 120B (les deux votants restants donnent encore 0). Le vote ne prouve pas la vérité.
+- Le contrôle SQL ne doit **pas** rejeter systématiquement les zéros : C06 et C14 ont une vraie réponse égale à zéro. Il doit vérifier le sens de la question, les filtres et la référence correcte.
+- Une erreur sur 20 n’est pas un taux d’erreur futur. Même une configuration observée à 20/20 a une incertitude élevée ; borne supérieure de Wilson à 95 % pour **0 échec sur 20 : environ 16,1 %**, sous hypothèses binomiales simplifiées.
+- Pas de projection annuelle chiffrée, ni de point de bascule chiffré exact pour le routage, sans coût API complet et coût des contrôles.
 
-```
-0.000251 + p x 200 = 0.000597
-p = 0.000346 / 200 = 0.00017 %
-```
+## Où retrouver chaque résultat
 
-As soon as 120b is wrong more than about **once in 580 000 questions**, line 5b is cheaper. With a 200 USD error, the check pays for itself.
+- Calculs et données utilisées : [`configuration-comparison-jour.csv`](configuration-comparison-jour.csv), [`configuration-by-question-jour.csv`](configuration-by-question-jour.csv), [`modified-case-comparison.csv`](modified-case-comparison.csv), [`modified-case-by-question.csv`](modified-case-by-question.csv).
+- Script reproductible : [`build_td3_replay.py`](build_td3_replay.py), à exécuter depuis la racine du dépôt (`python TD3/build_td3_replay.py`).
+- Preuves des prix et du cas du jour : [`README_SOURCES.md`](README_SOURCES.md), [`day-prices.csv`](day-prices.csv), [`modified-case-en.md`](modified-case-en.md).
+- Rapport intégrateur de Yasmine : [`yasmine-integration.md`](yasmine-integration.md) (tableau historique aux prix du kit).
 
-Line 2 vs line 3: the 2-of-3 quorum is more expensive in calls **and** makes more errors on our data. There is **no tipping point**: it never wins.
-
-## 7. Required checks (in order)
-
-1. **Format** (code): one integer, euro cents, excluding VAT. Missing value is rejected, never replaced by 0.
-2. **Meaning** (code): the question is classified into a known family. An age question without a reference date is sent back for clarification. Any unknown family abstains.
-3. **Correctness:** quorum 2-of-3 of three distinct families on F1/F3; deterministic reference on age families. A query that keeps no row abstains instead of returning 0 (C09 and C11 cause).
-4. **Weekly sampling:** a person reruns an exact query on a sample of delivered figures, including F1/F3 where the quorum is the only check.
-5. A check error **blocks delivery**, and the fallback model is checked like the first one.
-
-## 8. Limits
-
-- **Small sample:** 0 wrong out of 20 still allows a real error rate up to **16.1 %** (95 % Wilson interval, z = 1.96). Rule of three: up to about 3/20 = 15 %.
-- **In-sample choice:** the routing rule was written after seeing these 20 answers. Its 20/20 shows it fits the traces, not that it holds on new questions.
-- **Reference queries needed:** the deterministic reference only exists for the question templates we wrote. A new age template needs a new reference query before going live.
-- **Incomplete costs:** north and dots have no paid route of the same model, so lines 3, 4, 5a and 5b have N/A calls. Their real spend is 0.
-- **Cost hypotheses:** 200 USD per error and 2 USD per abstention are assumptions. The ranking would only change if an error cost less than a few cents.
-- **Replay:** the counters are those of the TD 1 pilot run, not consumption of the day.
-
-## 9. Trade-off summary
-
-| Use | Configuration | Why |
-|---|---|---|
-| Internal dashboard (error = manual fix) | 5a routing, format check only | cheapest, 20/20, low stakes |
-| **Customer figure (our case)** | **5b routing: quorum on F1/F3, deterministic reference on age** | **0 error, 0 abstention, cost per question 0.0006 USD** |
-| Payout, health, legal | deterministic reference + human review | an error costs far more than any check |
+**Hypothèses assumées par le groupe :** coûts métier 200/2 USD (non mesurés), repli SQL/humain prévu hors simulateur, modèle du jour évalué en rejeu uniquement (aucun endpoint documenté).
